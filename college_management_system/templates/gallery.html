@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Gallery</h2>
+<hr>
+<div class="row">
+    {% if gallery %}
+        {% for item in gallery %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="{{ url_for('static', filename='uploads/' + item.image) }}" class="card-img-top" alt="{{ item.title }}">
+                    <div class="card-body">
+                        <p class="card-text text-center">{{ item.title }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No images in the gallery at the moment.</p>
+    {% endif %}
+</div>
+{% endblock %}

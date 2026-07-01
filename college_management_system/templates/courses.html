@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Our Courses</h2>
+<hr>
+<div class="row">
+    {% if courses %}
+        {% for course in courses %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ course.name }}</h5>
+                        <p class="card-text">{{ course.description }}</p>
+                        <p><strong>Duration:</strong> {{ course.duration }}</p>
+                        <p><strong>Fees:</strong> {{ course.fees }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{{ url_for('admission') }}" class="btn btn-sm btn-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No courses listed at the moment.</p>
+    {% endif %}
+</div>
+{% endblock %}

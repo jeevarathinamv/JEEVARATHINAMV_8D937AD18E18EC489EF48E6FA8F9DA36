@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        {% include 'admin/sidebar.html' %}
+    </div>
+    <div class="col-md-9">
+        <h2>Manage Gallery</h2>
+        <form action="{{ url_for('manage_gallery') }}" method="POST" enctype="multipart/form-data" class="mb-4">
+            <div class="row g-3">
+                <div class="col-auto">
+                    <input type="text" name="title" class="form-control" placeholder="Image Title" required>
+                </div>
+                <div class="col-auto">
+                    <input type="file" name="image" class="form-control" required>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                </div>
+            </div>
+        </form>
+        <div class="row">
+            {% for item in gallery %}
+            <div class="col-md-3 mb-3">
+                <div class="card h-100">
+                    <img src="{{ url_for('static', filename='uploads/' + item.image) }}" class="card-img-top">
+                    <div class="card-body p-2 text-center">
+                        <small>{{ item.title }}</small>
+                        <br>
+                        <a href="{{ url_for('delete_gallery', id=item.id) }}" class="btn btn-sm btn-danger mt-1" onclick="return confirm('Delete this image?')">Delete</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

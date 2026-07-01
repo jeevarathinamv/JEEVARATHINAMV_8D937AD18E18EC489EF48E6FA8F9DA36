@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Our Faculty</h2>
+<hr>
+<div class="row">
+    {% if faculty %}
+        {% for member in faculty %}
+            <div class="col-md-3 mb-4 text-center">
+                <div class="card h-100">
+                    <img src="{{ url_for('static', filename='uploads/' + member.image) if member.image else 'https://via.placeholder.com/200' }}" class="card-img-top p-3 rounded-circle" alt="{{ member.name }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ member.name }}</h5>
+                        <p class="card-text text-muted">{{ member.designation }}</p>
+                        <p class="card-text"><small>{{ member.department }}</small></p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No faculty members listed at the moment.</p>
+    {% endif %}
+</div>
+{% endblock %}
