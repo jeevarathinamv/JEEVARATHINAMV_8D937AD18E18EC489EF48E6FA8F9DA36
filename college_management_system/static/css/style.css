@@ -1,0 +1,45 @@
+/* Custom Styles for College Management System */
+
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+footer {
+    margin-top: auto;
+}
+
+.card {
+    transition: transform 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.jumbotron {
+    background: linear-gradient(rgba(0, 123, 255, 0.1), rgba(0, 123, 255, 0.1)), url('https://via.placeholder.com/1200x400') no-repeat center center;
+    background-size: cover;
+}
+
+.nav-link.btn-warning:hover {
+    background-color: #e0a800 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar-nav {
+        padding-top: 10px;
+    }
+    .nav-item {
+        margin-bottom: 5px;
+    }
+}

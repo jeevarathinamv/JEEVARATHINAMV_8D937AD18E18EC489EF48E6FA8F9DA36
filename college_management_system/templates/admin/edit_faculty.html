@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Faculty</h2>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <form action="{{ url_for('edit_faculty', id=member.id) }}" method="POST" enctype="multipart/form-data">
+            <div class="mb-3"><label class="form-label">Name</label><input type="text" name="name" class="form-control" value="{{ member.name }}" required></div>
+            <div class="mb-3"><label class="form-label">Designation</label><input type="text" name="designation" class="form-control" value="{{ member.designation }}" required></div>
+            <div class="mb-3"><label class="form-label">Department</label><input type="text" name="department" class="form-control" value="{{ member.department }}" required></div>
+            <div class="mb-3">
+                <label class="form-label">Current Image</label><br>
+                <img src="{{ url_for('static', filename='uploads/' + member.image) if member.image else '' }}" width="100" class="mb-2">
+                <input type="file" name="image" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-success">Update Faculty</button>
+            <a href="{{ url_for('manage_faculty') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
