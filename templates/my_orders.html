@@ -1,0 +1,74 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<style>
+    .order-card {
+        background-color: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        border: none;
+        transition: transform 0.2s;
+    }
+    .order-card:hover {
+        transform: translateY(-2px);
+    }
+    .badge-status {
+        font-weight: 600;
+        padding: 6px 15px;
+        border-radius: 30px;
+    }
+    .status-pending {
+        background-color: #ffe0b2;
+        color: #fb8c00;
+    }
+    .status-completed {
+        background-color: #c8e6c9;
+        color: #388e3c;
+    }
+    .status-delivered {
+        background-color: #d1c4e9;
+        color: #512da8;
+    }
+</style>
+
+<div class="col-12">
+    <h3 class="fw-bold mb-4"><i class="fa-solid fa-clock-rotate-left text-danger me-2"></i>My Orders</h3>
+</div>
+
+{% if orders %}
+    <div class="col-12">
+        <div class="row g-4">
+            {% for order in orders %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card order-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted small">ID: #{{ order.oid }}</span>
+                        <span class="badge badge-status status-pending">{{ order.status }}</span>
+                    </div>
+
+                    <h5 class="fw-bold text-dark mb-2">₹{{ order.total_amount }}</h5>
+                    <p class="text-muted small mb-3"><i class="fa-solid fa-calendar-day me-2"></i>{{ order.order_date.strftime('%d-%m-%Y %H:%M') if order.order_date else '' }}</p>
+
+                    <div class="mb-3">
+                        <span class="text-muted d-block small">Delivery Address:</span>
+                        <span class="text-dark small d-block text-truncate" style="max-width: 100%;">{{ order.delivery_address }}</span>
+                    </div>
+
+                    <a href="{{ url_for('order_details', oid=order.oid) }}" class="btn btn-outline-danger w-100 rounded-pill">
+                        View Details <i class="fa-solid fa-circle-chevron-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+{% else %}
+    <div class="col-12 text-center p-5 bg-white rounded-4 shadow-sm my-4">
+        <i class="fa-solid fa-receipt fa-4x text-muted mb-3"></i>
+        <h3>No Previous Orders</h3>
+        <p class="text-muted">You haven't placed any food orders yet.</p>
+        <a href="{{ url_for('food_menu') }}" class="btn btn-custom-primary rounded-pill px-5 py-2 mt-3 fw-bold">Order Food Now</a>
+    </div>
+{% endif %}
+
+{% endblock %}
