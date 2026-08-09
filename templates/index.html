@@ -1,0 +1,78 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<style>
+    .login-card {
+        background: #ffffff;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+    .login-header {
+        background-color: #ff5722;
+        color: #ffffff;
+        padding: 30px;
+        text-align: center;
+        font-weight: bold;
+    }
+    .login-header h3 {
+        font-weight: 800;
+        margin: 0;
+    }
+    .form-label {
+        font-weight: 600;
+        color: #555;
+    }
+    .form-control {
+        border-radius: 8px;
+        padding: 12px;
+        border: 1px solid #ddd;
+    }
+    .form-control:focus {
+        border-color: #ff5722;
+        box-shadow: 0 0 8px rgba(255, 87, 34, 0.25);
+    }
+    .btn-login {
+        background-color: #ff5722;
+        border: none;
+        color: white;
+        font-weight: bold;
+        padding: 12px;
+        border-radius: 8px;
+        transition: background-color 0.3s;
+    }
+    .btn-login:hover {
+        background-color: #e64a19;
+    }
+</style>
+
+<div class="col-md-5 mx-auto my-5">
+    <div class="card login-card">
+        <div class="login-header">
+            <h3>🔐 Login to FoodieGo</h3>
+            <p class="mb-0 mt-2 text-white-50">Delicious food is waiting for you!</p>
+        </div>
+        <div class="card-body p-4">
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="uname" class="form-control" placeholder="Enter Username" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter Password" required>
+                </div>
+
+                <button type="submit" class="btn btn-login w-100 mt-2">Login</button>
+            </form>
+
+            <div class="text-center mt-4">
+                <p class="text-muted">Don't have an account? <a href="{{ url_for('register') }}" class="text-decoration-none" style="color: #ff5722; font-weight: 600;">Register Here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

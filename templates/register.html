@@ -1,0 +1,88 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<style>
+    .register-card {
+        background: #ffffff;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+    .register-header {
+        background-color: #ff5722;
+        color: #ffffff;
+        padding: 30px;
+        text-align: center;
+        font-weight: bold;
+    }
+    .register-header h3 {
+        font-weight: 800;
+        margin: 0;
+    }
+    .form-label {
+        font-weight: 600;
+        color: #555;
+    }
+    .form-control {
+        border-radius: 8px;
+        padding: 12px;
+        border: 1px solid #ddd;
+    }
+    .form-control:focus {
+        border-color: #ff5722;
+        box-shadow: 0 0 8px rgba(255, 87, 34, 0.25);
+    }
+    .btn-register {
+        background-color: #ff5722;
+        border: none;
+        color: white;
+        font-weight: bold;
+        padding: 12px;
+        border-radius: 8px;
+        transition: background-color 0.3s;
+    }
+    .btn-register:hover {
+        background-color: #e64a19;
+    }
+</style>
+
+<div class="col-md-6 mx-auto my-5">
+    <div class="card register-card">
+        <div class="register-header">
+            <h3>📝 Register with FoodieGo</h3>
+            <p class="mb-0 mt-2 text-white-50">Sign up and explore smart food delivery</p>
+        </div>
+        <div class="card-body p-4">
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" name="uname" placeholder="Enter Your Name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" name="email" placeholder="Enter Your Email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="text" class="form-control" name="mobile_no" placeholder="Enter Mobile Number" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" name="password" placeholder="Enter Password" required>
+                </div>
+
+                <button type="submit" class="btn btn-register w-100 mt-2">Create Account</button>
+            </form>
+
+            <div class="text-center mt-4">
+                <p class="text-muted">Already have an account? <a href="{{ url_for('index') }}" class="text-decoration-none" style="color: #ff5722; font-weight: 600;">Login Here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

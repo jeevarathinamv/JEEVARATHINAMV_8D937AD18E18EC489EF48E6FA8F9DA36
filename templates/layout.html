@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieGo – Smart Online Food Ordering & Delivery System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #fcf8f5;
+            font-family: 'Poppins', sans-serif;
+            color: #333333;
+        }
+        .navbar {
+            background-color: #ff5722 !important; /* Vivid Orange */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: #ffffff !important;
+            letter-spacing: 1px;
+        }
+        .navbar-brand span {
+            color: #ffe082; /* Warm Yellow Accent */
+        }
+        .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            margin-right: 15px;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #ffe082 !important;
+        }
+        .footer {
+            background-color: #d84315; /* Darker Orange/Red */
+            color: #ffffff;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+        .footer a {
+            color: #ffe082;
+            text-decoration: none;
+        }
+        .btn-custom-primary {
+            background-color: #ff5722;
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-custom-primary:hover {
+            background-color: #e64a19;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+        .btn-custom-danger {
+            background-color: #d84315;
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+        }
+        .btn-custom-danger:hover {
+            background-color: #b71c1c;
+            color: #ffffff;
+        }
+        /* Custom styles for flash messages */
+        .alert {
+            border-radius: 10px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('home') }}">
+            <i class="fa-solid fa-bowl-food me-2"></i>Foodie<span>Go</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto align-items-center">
+                {% if session.uid %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('home') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('food_menu') }}">Food Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('addfood') }}">Add Food</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="{{ url_for('cart') }}">
+                            <i class="fa-solid fa-cart-shopping me-1"></i>Cart
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('my_orders') }}">My Orders</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <span class="text-white me-3 d-inline-block"><i class="fa-solid fa-user me-1 text-warning"></i>{{ session.username }}</span>
+                        <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm rounded-pill px-3">Logout</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('register') }}">Register</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <!-- Flash Messages Container -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' or category == 'danger' else category }} alert-dismissible fade show shadow-sm" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="row">
+        {% block body %}
+        {% endblock %}
+    </div>
+</div>
+
+<footer class="footer text-center">
+    <div class="container">
+        <h5>FoodieGo</h5>
+        <p class="mb-1">Your Cravings, Just a Click Away!</p>
+        <p class="small text-white-50 mb-3">&copy; {{ date if date else '2026' }} FoodieGo Systems. All Rights Reserved.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="#"><i class="fa-brands fa-facebook fa-lg"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram fa-lg"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter fa-lg"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

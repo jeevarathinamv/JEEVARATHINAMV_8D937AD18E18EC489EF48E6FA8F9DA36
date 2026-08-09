@@ -1,0 +1,78 @@
+{% extends 'layout.html' %}
+{% block body %}
+
+<style>
+    .form-card {
+        background-color: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border: none;
+    }
+    .form-header {
+        background-color: #ff5722;
+        color: #ffffff;
+        padding: 20px;
+        font-weight: bold;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        text-align: center;
+    }
+    .form-label {
+        font-weight: 600;
+        color: #555555;
+    }
+    .form-control, .form-select {
+        border-radius: 8px;
+        padding: 10px;
+        border: 1px solid #ddd;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #ff5722;
+        box-shadow: 0 0 8px rgba(255, 87, 34, 0.25);
+    }
+</style>
+
+<div class="col-md-7 mx-auto mt-4">
+    <div class="card form-card">
+        <div class="form-header">
+            <h3 class="m-0"><i class="fa-solid fa-plus-circle me-2"></i>Add Food Item</h3>
+        </div>
+        <div class="card-body p-4">
+            <form method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label">Food Name</label>
+                    <input type="text" class="form-control" name="fname" placeholder="Enter food name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" name="category" required>
+                        <option value="" disabled selected>Select Category</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat }}">{{ cat }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Price (₹)</label>
+                    <input type="number" step="0.01" class="form-control" name="price" placeholder="Enter price" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="fdes" rows="4" placeholder="Enter food description" required></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Food Image</label>
+                    <input type="file" class="form-control" name="fimage" required>
+                </div>
+
+                <button type="submit" class="btn btn-custom-primary btn-lg w-100 rounded-pill">Add Food Item</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
