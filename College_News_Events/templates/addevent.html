@@ -1,0 +1,65 @@
+{% extends 'layout.html' %}
+
+{% block title %}Add Event - College News & Events Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-md-8 col-lg-7">
+        <div class="card custom-card">
+            <div class="card-header bg-info text-white p-3">
+                <h4 class="mb-0 fw-bold"><i class="fa-solid fa-calendar-plus me-2"></i>Schedule Campus Event</h4>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ url_for('addevent') }}" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-semibold">Event Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="title" name="title" placeholder="Enter event title" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="category" class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="" selected disabled>Select Category</option>
+                                <option value="Workshop">Workshop</option>
+                                <option value="Seminar">Seminar</option>
+                                <option value="Cultural">Cultural</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Tech Fest">Tech Fest</option>
+                                <option value="Webinar">Webinar</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="event_date" class="form-label fw-semibold">Event Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="event_date" name="event_date" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="venue" class="form-label fw-semibold">Venue <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="venue" name="venue" placeholder="e.g. Main Auditorium / Lab 3" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-semibold">Description <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="description" name="description" rows="5" placeholder="Enter event schedule and description" required></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="image" class="form-label fw-semibold">Event Poster Image</label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        <small class="text-muted">Allowed formats: PNG, JPG, JPEG, GIF, WEBP</small>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('home') }}" class="btn btn-secondary-custom px-4">Cancel</a>
+                        <button type="submit" class="btn btn-info text-white fw-bold px-4">
+                            <i class="fa-solid fa-calendar-check me-1"></i> Post Event
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
