@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - Apex Institute{% endblock %}
+
+{% block content %}
+<div class="bg-dark text-white py-4 mb-4 shadow-sm" style="background: linear-gradient(135deg, #002147 0%, #003366 100%);">
+    <div class="container">
+        <h2 class="fw-bold mb-1"><i class="bi bi-images me-2 text-warning"></i> Campus Life & Infrastructure Gallery</h2>
+        <p class="text-light mb-0">Explore our state-of-the-art campus, facilities, and university events.</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row g-4">
+        {% if gallery_items %}
+            {% for img in gallery_items %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card college-card border-0 shadow-sm overflow-hidden h-100">
+                        <img src="{{ img.image_url }}" class="card-img-top" alt="{{ img.title }}" style="height: 250px; object-fit: cover;">
+                        <div class="card-body bg-white text-center d-flex flex-column justify-content-center">
+                            <span class="badge badge-college mb-2 mx-auto">{{ img.category }}</span>
+                            <h6 class="fw-bold text-dark mb-0">{{ img.title }}</h6>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-images fs-1 text-muted"></i>
+                <p class="text-muted mt-2">No gallery images uploaded yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Control Panel - Apex Institute{% endblock %}
+
+{% block content %}
+<div class="bg-dark text-white py-4 mb-4 shadow-sm" style="background: linear-gradient(135deg, #002147 0%, #003366 100%);">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-speedometer2 text-warning me-2"></i> Admin Portal Dashboard</h2>
+            <p class="text-light mb-0">System Management Console & Content Administration</p>
+        </div>
+        <div>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <!-- Stat Counter Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4 col-lg-2.4">
+            <div class="card border-0 shadow-sm text-center p-3 h-100 border-top border-4 border-primary">
+                <i class="bi bi-newspaper fs-1 text-primary mb-2"></i>
+                <h3 class="fw-bold text-dark mb-0">{{ news_count }}</h3>
+                <small class="text-muted fw-bold text-uppercase">News Articles</small>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2.4">
+            <div class="card border-0 shadow-sm text-center p-3 h-100 border-top border-4 border-warning">
+                <i class="bi bi-calendar-event fs-1 text-warning mb-2"></i>
+                <h3 class="fw-bold text-dark mb-0">{{ events_count }}</h3>
+                <small class="text-muted fw-bold text-uppercase">Campus Events</small>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2.4">
+            <div class="card border-0 shadow-sm text-center p-3 h-100 border-top border-4 border-danger">
+                <i class="bi bi-megaphone fs-1 text-danger mb-2"></i>
+                <h3 class="fw-bold text-dark mb-0">{{ announcements_count }}</h3>
+                <small class="text-muted fw-bold text-uppercase">Announcements</small>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2.4">
+            <div class="card border-0 shadow-sm text-center p-3 h-100 border-top border-4 border-success">
+                <i class="bi bi-images fs-1 text-success mb-2"></i>
+                <h3 class="fw-bold text-dark mb-0">{{ gallery_count }}</h3>
+                <small class="text-muted fw-bold text-uppercase">Gallery Images</small>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2.4">
+            <div class="card border-0 shadow-sm text-center p-3 h-100 border-top border-4 border-info">
+                <i class="bi bi-people fs-1 text-info mb-2"></i>
+                <h3 class="fw-bold text-dark mb-0">{{ users_count }}</h3>
+                <small class="text-muted fw-bold text-uppercase">Registered Students</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Management Action Modules -->
+    <h4 class="fw-bold text-dark mb-3"><i class="bi bi-gear-wide-connected me-2 text-primary"></i> Quick Administration Modules</h4>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 college-card">
+                <div class="card-body p-4 text-center">
+                    <i class="bi bi-newspaper fs-1 text-primary mb-3"></i>
+                    <h5 class="fw-bold text-dark">Manage College News</h5>
+                    <p class="text-muted small">Publish, edit, or delete news articles and press releases.</p>
+                    <a href="{{ url_for('admin_news') }}" class="btn btn-primary btn-sm px-4 fw-bold"><i class="bi bi-pencil-square me-1"></i> Manage News</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 college-card">
+                <div class="card-body p-4 text-center">
+                    <i class="bi bi-calendar-event fs-1 text-warning mb-3"></i>
+                    <h5 class="fw-bold text-dark">Manage Campus Events</h5>
+                    <p class="text-muted small">Schedule, modify, or remove upcoming college events.</p>
+                    <a href="{{ url_for('admin_events') }}" class="btn btn-warning btn-sm px-4 fw-bold text-dark"><i class="bi bi-calendar-plus me-1"></i> Manage Events</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 college-card">
+                <div class="card-body p-4 text-center">
+                    <i class="bi bi-megaphone fs-1 text-danger mb-3"></i>
+                    <h5 class="fw-bold text-dark">Manage Announcements</h5>
+                    <p class="text-muted small">Post official circulars, exam schedules, and alerts.</p>
+                    <a href="{{ url_for('admin_announcements') }}" class="btn btn-danger btn-sm px-4 fw-bold"><i class="bi bi-bell me-1"></i> Manage Announcements</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 college-card">
+                <div class="card-body p-4 text-center">
+                    <i class="bi bi-images fs-1 text-success mb-3"></i>
+                    <h5 class="fw-bold text-dark">Manage Photo Gallery</h5>
+                    <p class="text-muted small">Add or delete campus photos and infrastructure images.</p>
+                    <a href="{{ url_for('admin_gallery') }}" class="btn btn-success btn-sm px-4 fw-bold"><i class="bi bi-image me-1"></i> Manage Gallery</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 college-card">
+                <div class="card-body p-4 text-center">
+                    <i class="bi bi-people fs-1 text-info mb-3"></i>
+                    <h5 class="fw-bold text-dark">Registered Users List</h5>
+                    <p class="text-muted small">View all registered student accounts and credentials details.</p>
+                    <a href="{{ url_for('admin_users') }}" class="btn btn-info btn-sm px-4 fw-bold text-white"><i class="bi bi-eye me-1"></i> View Registered Users</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

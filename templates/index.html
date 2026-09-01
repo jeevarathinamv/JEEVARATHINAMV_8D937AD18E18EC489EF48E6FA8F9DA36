@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Welcome Banner Hero Carousel -->
+<div id="collegeHeroCarousel" class="carousel slide hero-carousel shadow" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#collegeHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+        <button type="button" data-bs-target="#collegeHeroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#collegeHeroCarousel" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80');">
+            <div class="hero-overlay">
+                <div class="container text-white">
+                    <span class="badge badge-gold px-3 py-2 text-uppercase mb-2">NAAC A++ Accredited</span>
+                    <h1 class="hero-title">Welcome to Apex Institute</h1>
+                    <p class="hero-subtitle mb-4">Shaping Pioneers, Innovators, and Global Leaders of Tomorrow</p>
+                    <div class="d-flex gap-3">
+                        <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg fw-bold"><i class="bi bi-pencil-square"></i> Apply Now</a>
+                        <a href="{{ url_for('news') }}" class="btn btn-outline-light btn-lg"><i class="bi bi-newspaper"></i> Latest News</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80');">
+            <div class="hero-overlay">
+                <div class="container text-white">
+                    <span class="badge bg-primary px-3 py-2 text-uppercase mb-2">Academic Excellence</span>
+                    <h1 class="hero-title">World-Class Education & Research</h1>
+                    <p class="hero-subtitle mb-4">State-of-the-Art Laboratories & Expert Faculty Guidance</p>
+                    <div class="d-flex gap-3">
+                        <a href="{{ url_for('events') }}" class="btn btn-warning btn-lg fw-bold"><i class="bi bi-calendar-event"></i> Campus Events</a>
+                        <a href="{{ url_for('gallery') }}" class="btn btn-outline-light btn-lg"><i class="bi bi-images"></i> Explore Campus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80');">
+            <div class="hero-overlay">
+                <div class="container text-white">
+                    <span class="badge bg-success px-3 py-2 text-uppercase mb-2">Placements 2024-25</span>
+                    <h1 class="hero-title">95% Placement Record</h1>
+                    <p class="hero-subtitle mb-4">120+ Global Recruitment Partners with Industry Packages up to 45 LPA</p>
+                    <div class="d-flex gap-3">
+                        <a href="{{ url_for('login') }}" class="btn btn-warning btn-lg fw-bold"><i class="bi bi-box-arrow-in-right"></i> Student Portal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#collegeHeroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#collegeHeroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- Important Announcements Banner -->
+<div class="container my-4">
+    <div class="ticker-wrap d-flex align-items-center">
+        <span class="badge bg-danger px-3 py-2 me-3 fw-bold text-uppercase"><i class="bi bi-bell-fill me-1"></i> Announcements</span>
+        <div class="overflow-hidden flex-grow-1" style="white-space: nowrap;">
+            <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+                {% if announcements %}
+                    {% for ann in announcements %}
+                        <span class="me-5 text-dark fw-semibold">
+                            <i class="bi bi-arrow-right-circle-fill text-primary me-1"></i>
+                            <strong>{{ ann.title }}:</strong> {{ ann.content }}
+                        </span>
+                    {% endfor %}
+                {% else %}
+                    <span class="text-muted">Welcome to the official portal of Apex Institute. Examination registrations are now open.</span>
+                {% endif %}
+            </marquee>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Counter Bar -->
+<section class="stats-section my-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-3 col-6">
+                <i class="bi bi-mortarboard fs-1 text-warning mb-2"></i>
+                <div class="stat-number">15,000+</div>
+                <div class="text-uppercase small fw-bold tracking-wide">Graduated Alumni</div>
+            </div>
+            <div class="col-md-3 col-6">
+                <i class="bi bi-journal-bookmark-fill fs-1 text-warning mb-2"></i>
+                <div class="stat-number">45+</div>
+                <div class="text-uppercase small fw-bold tracking-wide">Academic Programs</div>
+            </div>
+            <div class="col-md-3 col-6">
+                <i class="bi bi-award-fill fs-1 text-warning mb-2"></i>
+                <div class="stat-number">A++</div>
+                <div class="text-uppercase small fw-bold tracking-wide">NAAC Accreditation</div>
+            </div>
+            <div class="col-md-3 col-6">
+                <i class="bi bi-briefcase-fill fs-1 text-warning mb-2"></i>
+                <div class="stat-number">95%</div>
+                <div class="text-uppercase small fw-bold tracking-wide">Placement Record</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container my-5">
+    <div class="row g-4">
+        <!-- Latest News Column -->
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="section-title-wrapper mb-0">
+                    <h3 class="section-title mb-0"><i class="bi bi-newspaper me-2"></i> Latest College News</h3>
+                </div>
+                <a href="{{ url_for('news') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-right"></i> View All News</a>
+            </div>
+
+            <div class="row g-4">
+                {% if latest_news %}
+                    {% for item in latest_news %}
+                        <div class="col-md-6">
+                            <div class="card college-card h-100">
+                                <img src="{{ item.image_url }}" class="card-img-top" alt="{{ item.title }}">
+                                <div class="card-body d-flex flex-column">
+                                    <div class="mb-2">
+                                        <span class="badge badge-college">{{ item.category }}</span>
+                                        <small class="text-muted ms-2"><i class="bi bi-clock me-1"></i>{{ item.date_posted }}</small>
+                                    </div>
+                                    <h5 class="card-title fs-6 fw-bold">{{ item.title }}</h5>
+                                    <p class="card-text text-muted small flex-grow-1">{{ item.content[:130] }}...</p>
+                                    <a href="{{ url_for('news') }}" class="btn btn-sm btn-outline-primary mt-2 align-self-start">Read Full Story</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No news updates available at present.</p>
+                {% endif %}
+            </div>
+
+            <!-- Important Achievements Section -->
+            <div class="mt-5">
+                <div class="section-title-wrapper">
+                    <h3 class="section-title"><i class="bi bi-trophy-fill me-2"></i> Key College Achievements</h3>
+                </div>
+                <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+                    <div class="row g-0 align-items-center">
+                        <div class="col-md-5">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-start h-100 object-fit-cover" alt="Achievements">
+                        </div>
+                        <div class="col-md-7 p-4">
+                            <h5 class="fw-bold text-dark mb-2"><i class="bi bi-star-fill text-warning me-1"></i> Top Ranked Engineering & Business Institute</h5>
+                            <p class="text-muted small">
+                                Apex Institute has been ranked among the top 10 private institutes nationwide by Higher Education Review 2024. Our commitment to multidisciplinary innovation, research publications, and global academic partnerships sets a benchmark for education excellence.
+                            </p>
+                            <ul class="list-unstyled small mb-0 text-secondary">
+                                <li class="mb-1"><i class="bi bi-patch-check-fill text-success me-2"></i> 100+ Patents Filed by Faculty & Students</li>
+                                <li class="mb-1"><i class="bi bi-patch-check-fill text-success me-2"></i> MoUs with 25+ Foreign Universities</li>
+                                <li><i class="bi bi-patch-check-fill text-success me-2"></i> Dedicated Startup & Incubation Center</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar: Upcoming Events & Quick Announcements -->
+        <div class="col-lg-4">
+            <!-- Upcoming Events Sidebar -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-calendar-check-fill me-2 text-warning"></i> Upcoming Events</span>
+                    <a href="{{ url_for('events') }}" class="text-warning text-decoration-none small">All</a>
+                </div>
+                <div class="card-body p-0">
+                    {% if upcoming_events %}
+                        <div class="list-group list-group-flush">
+                            {% for evt in upcoming_events %}
+                                <div class="list-group-item p-3 border-bottom">
+                                    <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                                        <small class="badge bg-primary"><i class="bi bi-calendar3 me-1"></i> {{ evt.event_date }}</small>
+                                        <small class="text-muted"><i class="bi bi-clock me-1"></i> {{ evt.event_time }}</small>
+                                    </div>
+                                    <h6 class="fw-bold mb-1 text-dark">{{ evt.title }}</h6>
+                                    <small class="text-muted d-block"><i class="bi bi-geo-alt-fill me-1 text-danger"></i> {{ evt.location }}</small>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="p-3 text-muted small">No upcoming events scheduled.</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Important Notices / Announcements Card -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-megaphone-fill me-2 text-warning"></i> Official Announcements</span>
+                    <a href="{{ url_for('announcements') }}" class="text-light text-decoration-none small">All</a>
+                </div>
+                <div class="card-body p-3">
+                    {% if announcements %}
+                        {% for ann in announcements[:4] %}
+                            <div class="p-2 mb-2 rounded bg-light border-start border-3 border-primary">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-secondary mb-1" style="font-size: 0.7rem;">{{ ann.target_audience }}</span>
+                                    <span class="badge bg-{% if ann.priority == 'High' %}danger{% else %}info{% endif %}" style="font-size: 0.65rem;">{{ ann.priority }}</span>
+                                </div>
+                                <h6 class="fw-bold mb-1 text-dark fs-6">{{ ann.title }}</h6>
+                                <p class="small text-muted mb-0">{{ ann.content[:90] }}...</p>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gallery Preview Section -->
+<section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="section-title-wrapper mb-0">
+                <h3 class="section-title mb-0"><i class="bi bi-images me-2"></i> Campus Campus Gallery</h3>
+            </div>
+            <a href="{{ url_for('gallery') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-right"></i> View Full Gallery</a>
+        </div>
+
+        <div class="row g-3">
+            {% if gallery_preview %}
+                {% for img in gallery_preview %}
+                    <div class="col-md-4 col-sm-6">
+                        <div class="card border-0 shadow-sm overflow-hidden college-card">
+                            <img src="{{ img.image_url }}" class="card-img-top" alt="{{ img.title }}" style="height: 220px; object-fit: cover;">
+                            <div class="card-body p-2 text-center bg-dark text-white">
+                                <small class="fw-bold">{{ img.title }}</small>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

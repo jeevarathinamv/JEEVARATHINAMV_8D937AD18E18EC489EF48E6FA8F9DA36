@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Events - Apex Institute{% endblock %}
+
+{% block content %}
+<div class="bg-dark text-white py-4 mb-4 shadow-sm" style="background: linear-gradient(135deg, #002147 0%, #003366 100%);">
+    <div class="container">
+        <h2 class="fw-bold mb-1"><i class="bi bi-calendar-event me-2 text-warning"></i> Campus Events & Activities</h2>
+        <p class="text-light mb-0">Discover upcoming seminars, hackathons, cultural festivals, and conferences.</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row g-4">
+        {% if events_list %}
+            {% for evt in events_list %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card college-card h-100">
+                        <img src="{{ evt.image_url }}" class="card-img-top" alt="{{ evt.title }}">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold text-dark fs-5 mb-3">{{ evt.title }}</h5>
+
+                            <div class="mb-3 small text-muted">
+                                <div class="mb-1"><i class="bi bi-calendar-check-fill text-primary me-2"></i><strong>Date:</strong> {{ evt.event_date }}</div>
+                                <div class="mb-1"><i class="bi bi-clock-fill text-warning me-2"></i><strong>Time:</strong> {{ evt.event_time }}</div>
+                                <div><i class="bi bi-geo-alt-fill text-danger me-2"></i><strong>Venue:</strong> {{ evt.location }}</div>
+                            </div>
+
+                            <p class="card-text text-secondary small flex-grow-1">{{ evt.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-calendar-x fs-1 text-muted"></i>
+                <p class="text-muted mt-2">No upcoming events found.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,226 @@
+/* Custom Styles for Official College Website */
+
+:root {
+    --college-navy: #002147;
+    --college-gold: #D4AF37;
+    --college-blue: #0d6efd;
+    --college-dark: #121921;
+    --college-light: #f8f9fa;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background-color: #f4f6f9;
+}
+
+/* Header & Navbar */
+.top-header {
+    background-color: var(--college-dark);
+    color: #e0e0e0;
+    font-size: 0.88rem;
+}
+
+.top-header a {
+    color: #e0e0e0;
+    text-decoration: none;
+}
+
+.top-header a:hover {
+    color: var(--college-gold);
+}
+
+.college-navbar {
+    background-color: var(--college-navy) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.college-navbar .navbar-brand {
+    font-size: 1.35rem;
+    color: #ffffff !important;
+    letter-spacing: 0.5px;
+}
+
+.college-navbar .nav-link {
+    color: #e0e0e0 !important;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.college-navbar .nav-link:hover,
+.college-navbar .nav-link.active {
+    color: var(--college-gold) !important;
+}
+
+.college-logo-icon {
+    font-size: 1.8rem;
+    color: var(--college-gold);
+    margin-right: 0.5rem;
+}
+
+/* Hero Carousel Banner */
+.hero-carousel .carousel-item {
+    height: 480px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(130deg, rgba(0, 33, 71, 0.9) 0%, rgba(0, 33, 71, 0.6) 100%);
+    display: flex;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--college-gold);
+    font-weight: 500;
+}
+
+/* Quick Info Badges / Announcement Ticker */
+.ticker-wrap {
+    background: #ffffff;
+    border-left: 4px solid var(--college-navy);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    padding: 12px 20px;
+    border-radius: 4px;
+}
+
+/* Section Headings */
+.section-title-wrapper {
+    position: relative;
+    margin-bottom: 2.2rem;
+}
+
+.section-title {
+    font-weight: 700;
+    color: var(--college-navy);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--college-gold);
+    margin-top: 6px;
+}
+
+/* Official Card Styling */
+.college-card {
+    border: none;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    height: 100%;
+    overflow: hidden;
+}
+
+.college-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.college-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.college-card .card-title {
+    color: var(--college-navy);
+    font-weight: 600;
+}
+
+.badge-college {
+    background-color: var(--college-navy);
+    color: #fff;
+}
+
+.badge-gold {
+    background-color: var(--college-gold);
+    color: #000;
+}
+
+/* Announcement List Styling */
+.announcement-item {
+    border-left: 4px solid var(--college-blue);
+    background-color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.announcement-item.priority-High {
+    border-left-color: #dc3545;
+}
+
+.announcement-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Counter / Stats Section */
+.stats-section {
+    background: linear-gradient(135deg, var(--college-navy) 0%, #003366 100%);
+    color: #ffffff;
+    padding: 50px 0;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--college-gold);
+}
+
+/* Footer */
+footer {
+    background-color: var(--college-dark);
+    color: #a0aec0;
+}
+
+footer h5 {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    border-bottom: 2px solid var(--college-gold);
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+footer a {
+    color: #cbd5e0;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+footer a:hover {
+    color: var(--college-gold);
+}
+
+/* Auth Cards */
+.auth-card {
+    border: none;
+    border-top: 4px solid var(--college-navy);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border-radius: 8px;
+}
+
+.admin-auth-card {
+    border-top: 4px solid #dc3545;
+}

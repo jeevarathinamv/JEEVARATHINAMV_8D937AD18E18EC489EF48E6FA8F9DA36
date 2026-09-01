@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Edit News - Admin{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-dark"><i class="bi bi-pencil-square text-primary me-2"></i> Edit News Article</h3>
+        <a href="{{ url_for('admin_news') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Back to News List</a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <form action="{{ url_for('admin_edit_news', news_id=article.id) }}" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label for="title" class="form-label fw-bold small">News Title</label>
+                        <input type="text" class="form-control" id="title" name="title" value="{{ article.title }}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="category" class="form-label fw-bold small">Category</label>
+                        <select class="form-select" id="category" name="category">
+                            <option value="General" {% if article.category == 'General' %}selected{% endif %}>General</option>
+                            <option value="Accreditation" {% if article.category == 'Accreditation' %}selected{% endif %}>Accreditation</option>
+                            <option value="Research" {% if article.category == 'Research' %}selected{% endif %}>Research</option>
+                            <option value="Placements" {% if article.category == 'Placements' %}selected{% endif %}>Placements</option>
+                            <option value="Sports" {% if article.category == 'Sports' %}selected{% endif %}>Sports</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label for="image_url" class="form-label fw-bold small">Image URL</label>
+                        <input type="url" class="form-control" id="image_url" name="image_url" value="{{ article.image_url }}">
+                    </div>
+                    <div class="col-12">
+                        <label for="content" class="form-label fw-bold small">News Content</label>
+                        <textarea class="form-control" id="content" name="content" rows="6" required>{{ article.content }}</textarea>
+                    </div>
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-success fw-bold px-4"><i class="bi bi-check-circle me-1"></i> Update News Article</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
