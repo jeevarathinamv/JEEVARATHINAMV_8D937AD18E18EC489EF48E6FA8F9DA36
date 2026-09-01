@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration - Apex Institute{% endblock %}
+
+{% block content %}
+<div class="container my-5 py-3">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card auth-card shadow-lg border-0 rounded-3">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-person-plus-fill fs-1 text-primary"></i>
+                        <h3 class="fw-bold text-dark mt-2">New Student Registration</h3>
+                        <p class="text-muted small">Register for access to college news, circulars, and student portal</p>
+                    </div>
+
+                    <form action="{{ url_for('register') }}" method="POST">
+                        <div class="mb-3">
+                            <label for="full_name" class="form-label fw-bold small text-secondary">Full Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                                <input type="text" class="form-control" id="full_name" name="full_name" placeholder="John Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-bold small text-secondary">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label fw-bold small text-secondary">Phone Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-telephone"></i></span>
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="9876543210">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-bold small text-secondary">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="Create a secure password" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-warning w-100 py-2 fw-bold text-dark text-uppercase shadow-sm">
+                            <i class="bi bi-check-circle-fill me-1"></i> Register Account
+                        </button>
+                    </form>
+
+                    <div class="mt-4 text-center border-top pt-3">
+                        <p class="small text-muted mb-1">Already registered?</p>
+                        <a href="{{ url_for('login') }}" class="fw-bold text-primary text-decoration-none">Sign In to Student Portal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
