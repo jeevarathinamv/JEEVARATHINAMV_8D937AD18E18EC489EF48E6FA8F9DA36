@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Public Schedule - Viva Scheduler{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+        <div>
+            <h5 class="fw-bold mb-0 text-primary">
+                <i class="bi bi-calendar3 me-2"></i>College Viva & Project Review Schedule
+            </h5>
+            <small class="text-muted">Student-wise presentation dates, time slots, guide and panel details</small>
+        </div>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-sm fw-semibold">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Portal Access
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-secondary">
+                    <tr>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Register No</th>
+                        <th>Project Title</th>
+                        <th>Guide Name</th>
+                        <th>Viva Date</th>
+                        <th>Time Slot</th>
+                        <th>Panel Members</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in schedules %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td class="fw-bold text-dark">{{ row.student_name }}</td>
+                            <td><span class="badge bg-secondary">{{ row.register_number }}</span></td>
+                            <td class="small fw-semibold text-wrap" style="max-width: 250px;">
+                                {{ row.project_title }}
+                            </td>
+                            <td class="text-primary fw-medium">{{ row.guide_name }}</td>
+                            <td>
+                                {% if row.viva_date %}
+                                    <span class="fw-bold text-dark"><i class="bi bi-calendar-event me-1 text-primary"></i>{{ row.viva_date }}</span>
+                                {% else %}
+                                    <span class="text-muted small">TBA</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if row.time_slot %}
+                                    <span class="badge bg-light text-dark border"><i class="bi bi-clock me-1 text-primary"></i>{{ row.time_slot }}</span>
+                                {% else %}
+                                    <span class="text-muted small">TBA</span>
+                                {% endif %}
+                            </td>
+                            <td class="small text-muted">
+                                {{ row.panel_members if row.panel_members else '—' }}
+                            </td>
+                            <td>
+                                {% if row.status == 'Completed' %}
+                                    <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Completed</span>
+                                {% elif row.status == 'Scheduled' %}
+                                    <span class="badge bg-primary"><i class="bi bi-calendar-check me-1"></i>Scheduled</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i>Pending</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="9" class="text-center py-5 text-muted">
+                                <i class="bi bi-calendar-x fs-1 d-block mb-2 text-secondary"></i>
+                                No viva schedules posted yet.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

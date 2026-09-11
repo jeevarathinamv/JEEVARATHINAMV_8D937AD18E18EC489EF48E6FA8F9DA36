@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard - Viva Scheduler{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Student Information Card -->
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-bottom py-3">
+                <h5 class="fw-bold mb-0 text-primary">
+                    <i class="bi bi-person-lines-fill me-2"></i>Student Details
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if student %}
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <span class="text-muted"><i class="bi bi-person me-2"></i>Name</span>
+                            <span class="fw-bold">{{ student.student_name }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <span class="text-muted"><i class="bi bi-card-text me-2"></i>Register No</span>
+                            <span class="badge bg-secondary fs-6">{{ student.register_number }}</span>
+                        </li>
+                        <li class="list-group-item py-3">
+                            <span class="text-muted d-block mb-1"><i class="bi bi-book me-2"></i>Project Title</span>
+                            <span class="fw-semibold text-dark">{{ student.project_title }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <span class="text-muted"><i class="bi bi-person-badge me-2"></i>Guide Name</span>
+                            <span class="fw-bold text-primary">{{ student.guide_name }}</span>
+                        </li>
+                    </ul>
+                {% else %}
+                    <p class="text-muted mb-0">No profile found for this student account.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Viva Slot Request Form -->
+        <div class="card shadow-sm border-0 rounded-4 mt-4">
+            <div class="card-header bg-white border-bottom py-3">
+                <h5 class="fw-bold mb-0 text-success">
+                    <i class="bi bi-calendar-plus me-2"></i>Viva Slot Request
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('student_dashboard') }}">
+                    <div class="mb-3">
+                        <label for="preferred_date" class="form-label fw-semibold">Select Preferred Date</label>
+                        <input type="date" class="form-control" id="preferred_date" name="preferred_date" value="{{ student.preferred_date if student and student.preferred_date else '' }}" required>
+                        <div class="form-text">Choose your preferred date for the viva/project review presentation.</div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 fw-semibold rounded-3 shadow-sm">
+                        <i class="bi bg-check2-circle me-1"></i> Submit Preferred Date
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assigned Viva Schedule & Remarks -->
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0 text-dark">
+                    <i class="bi bi-clock-history me-2"></i>Assigned Viva Status
+                </h5>
+                {% if schedule %}
+                    {% if schedule.status == 'Completed' %}
+                        <span class="badge bg-success fs-6"><i class="bi bi-check-circle me-1"></i>Completed</span>
+                    {% else %}
+                        <span class="badge bg-primary fs-6"><i class="bi bi-calendar-check me-1"></i>Scheduled</span>
+                    {% endif %}
+                {% else %}
+                    <span class="badge bg-warning text-dark fs-6"><i class="bi bg-hourglass-split me-1"></i>Pending Assignment</span>
+                {% endif %}
+            </div>
+            <div class="card-body p-4">
+                {% if schedule %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <span class="text-muted d-block small mb-1"><i class="bi bi-calendar-event me-1"></i>Viva Date</span>
+                                <h6 class="fw-bold mb-0 text-primary">{{ schedule.viva_date }}</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <span class="text-muted d-block small mb-1"><i class="bi bi-clock me-1"></i>Time Slot</span>
+                                <h6 class="fw-bold mb-0 text-primary">{{ schedule.time_slot }}</h6>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <span class="text-muted d-block small mb-1"><i class="bi bg-people me-1"></i>Panel Members</span>
+                                <h6 class="fw-bold mb-0 text-dark">{{ schedule.panel_members }}</h6>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-calendar-x fs-1 text-muted"></i>
+                        <p class="text-muted mt-2 mb-0">Your viva schedule has not been assigned by the coordinator yet.</p>
+                        <small class="text-secondary">Please check back soon or ensure you submitted a preferred date.</small>
+                    </div>
+                {% endif %}
+
+                <!-- Remarks & Marks Section -->
+                <div class="mt-4 pt-3 border-top">
+                    <h6 class="fw-bold text-dark mb-3"><i class="bi bi-journal-text me-2"></i>Review Remarks & Marks</h6>
+                    {% if evaluation and (evaluation.marks is not none or evaluation.remarks) %}
+                        <div class="bg-light p-3 rounded-3 border">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-semibold text-muted">Marks Awarded:</span>
+                                <span class="badge bg-info text-dark fs-6 fw-bold">{{ evaluation.marks if evaluation.marks is not none else 'N/A' }} / 100</span>
+                            </div>
+                            <div class="mt-2">
+                                <span class="fw-semibold text-muted d-block">Panel Remarks:</span>
+                                <p class="mb-0 text-dark fst-italic mt-1">"{{ evaluation.remarks if evaluation.remarks else 'No remarks provided.' }}"</p>
+                            </div>
+                        </div>
+                    {% else %}
+                        <p class="text-muted small mb-0"><i class="bi bi-info-circle me-1"></i>Evaluation results will appear here after the panel review.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

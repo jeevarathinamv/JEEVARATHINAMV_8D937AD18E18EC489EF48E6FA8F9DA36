@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Registration - Viva Scheduler{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-success text-white text-center py-4 rounded-top-4">
+                <i class="bi bi-person-badge fs-1"></i>
+                <h4 class="fw-bold mb-0 mt-2">Student Registration</h4>
+                <p class="small text-white-50 mb-0">Register your project for Viva & Review scheduling</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('register') }}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="student_name" class="form-label fw-semibold">Student Name</label>
+                            <input type="text" class="form-control" id="student_name" name="student_name" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="register_number" class="form-label fw-semibold">Register Number</label>
+                            <input type="text" class="form-control" id="register_number" name="register_number" placeholder="e.g. 2024MCA003" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="project_title" class="form-label fw-semibold">Project Title</label>
+                            <input type="text" class="form-control" id="project_title" name="project_title" placeholder="Enter full project title" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="guide_name" class="form-label fw-semibold">Guide Name</label>
+                            <input type="text" class="form-control" id="guide_name" name="guide_name" placeholder="e.g. Dr. Aris" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="password" class="form-label fw-semibold">Create Password</label>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Min 6 characters" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 py-2 fw-semibold rounded-3 shadow-sm mt-4">
+                        <i class="bi bi-check-circle-fill me-1"></i> Submit & Register
+                    </button>
+                </form>
+
+                <div class="mt-4 pt-3 border-top text-center">
+                    <p class="small text-muted mb-0">Already registered?</p>
+                    <a href="{{ url_for('login') }}" class="fw-semibold text-success text-decoration-none">
+                        Login to your account <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
