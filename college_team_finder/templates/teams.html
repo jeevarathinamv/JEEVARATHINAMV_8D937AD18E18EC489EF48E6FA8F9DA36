@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}Team Management - College Project Team Finder{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold text-primary mb-2">
+            <i class="fa-solid fa-people-group me-2"></i>Team Management
+        </h2>
+        <p class="text-muted">Manage your project team details, process incoming invitations, and view outgoing requests.</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Left Column: Current Team & Create Team Form -->
+    <div class="col-lg-6 mb-4">
+        {% if my_team %}
+            <!-- Current Project Team Details -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-header bg-primary text-white p-4 rounded-top-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="fw-bold mb-0"><i class="fa-solid fa-users me-2"></i>{{ my_team.team_name }}</h4>
+                        <span class="badge bg-light text-primary fw-bold">Active Team</span>
+                    </div>
+                    <p class="mb-0 mt-2 text-white-50"><i class="fa-solid fa-lightbulb me-1"></i>Project Title: <strong>{{ my_team.project_title }}</strong></p>
+                    <p class="mb-0 small text-white-50"><i class="fa-solid fa-user-shield me-1"></i>Leader: {{ my_team.leader_name }}</p>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="fw-bold text-secondary mb-3"><i class="fa-solid fa-user-check me-2"></i>Team Members ({{ team_members|length }})</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Reg No</th>
+                                    <th>Department</th>
+                                    <th>Skills</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for member in team_members %}
+                                    <tr>
+                                        <td>
+                                            <span class="fw-bold text-dark">{{ member.name }}</span>
+                                            {% if member.id == my_team.leader_id %}
+                                                <span class="badge bg-warning text-dark ms-1">Leader</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="small text-muted">{{ member.reg_no }}</td>
+                                        <td><span class="badge bg-info-subtle text-dark">{{ member.department }}</span></td>
+                                        <td class="small">{{ member.skills }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <!-- Create Team Card -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold text-primary mb-3">
+                        <i class="fa-solid fa-plus-circle me-2"></i>Create a New Project Team
+                    </h4>
+                    <p class="text-muted small mb-4">Form a new project team as team leader and invite fellow students.</p>
+
+                    <form action="{{ url_for('create_team') }}" method="POST">
+                        <div class="mb-3">
+                            <label for="team_name" class="form-label fw-semibold">Team Name</label>
+                            <input type="text" class="form-control" id="team_name" name="team_name" placeholder="e.g. Innovators Club, CyberSquad" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="project_title" class="form-label fw-semibold">Project Title / Topic</label>
+                            <input type="text" class="form-control" id="project_title" name="project_title" placeholder="e.g. AI Smart Traffic System" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+                            <i class="fa-solid fa-square-plus me-2"></i>Create Project Team
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Right Column: Team Requests (Incoming & Outgoing) -->
+    <div class="col-lg-6 mb-4">
+
+        <!-- Incoming Requests Card -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-header bg-white border-0 pt-4 px-4">
+                <h5 class="fw-bold text-dark mb-0">
+                    <i class="fa-solid fa-inbox text-primary me-2"></i>Incoming Team Requests
+                    {% if incoming_requests %}
+                        <span class="badge bg-primary rounded-pill ms-2">{{ incoming_requests|length }}</span>
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                {% if incoming_requests %}
+                    <div class="list-group list-group-flush">
+                        {% for req in incoming_requests %}
+                            <div class="list-group-item border rounded-3 p-3 mb-3 bg-light">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <h6 class="fw-bold mb-0 text-primary">{{ req.sender_name }}</h6>
+                                        <span class="badge bg-secondary-subtle text-dark me-1">{{ req.sender_dept }}</span>
+                                    </div>
+                                    <span class="small text-muted">{{ req.created_at[:10] if req.created_at else '' }}</span>
+                                </div>
+                                <p class="text-muted small mb-2"><i class="fa-solid fa-quote-left me-1"></i>{{ req.message }}</p>
+                                <p class="small text-secondary mb-3"><i class="fa-solid fa-code me-1"></i><strong>Skills:</strong> {{ req.sender_skills }}</p>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ url_for('respond_request', request_id=req.request_id, action='accept') }}" class="btn btn-success btn-sm fw-bold flex-grow-1">
+                                        <i class="fa-solid fa-check me-1"></i> Accept Request
+                                    </a>
+                                    <a href="{{ url_for('respond_request', request_id=req.request_id, action='reject') }}" class="btn btn-outline-danger btn-sm fw-bold flex-grow-1">
+                                        <i class="fa-solid fa-xmark me-1"></i> Decline
+                                    </a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        <i class="fa-solid fa-envelope-open fa-2x mb-2 text-secondary"></i>
+                        <p class="mb-0 small">No pending incoming requests.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Outgoing Requests Card -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-header bg-white border-0 pt-4 px-4">
+                <h5 class="fw-bold text-dark mb-0">
+                    <i class="fa-solid fa-paper-plane text-info me-2"></i>Sent Requests History
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                {% if outgoing_requests %}
+                    <ul class="list-group list-group-flush">
+                        {% for req in outgoing_requests %}
+                            <li class="list-group-item border-0 px-0 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-0 fw-semibold">{{ req.receiver_name }}</h6>
+                                    <span class="small text-muted">{{ req.receiver_dept }} ({{ req.receiver_skills }})</span>
+                                </div>
+                                <div>
+                                    {% if req.status == 'pending' %}
+                                        <span class="badge bg-warning text-dark"><i class="fa-solid fa-clock me-1"></i>Pending</span>
+                                    {% elif req.status == 'accepted' %}
+                                        <span class="badge bg-success"><i class="fa-solid fa-check me-1"></i>Accepted</span>
+                                    {% else %}
+                                        <span class="badge bg-danger"><i class="fa-solid fa-xmark me-1"></i>Declined</span>
+                                    {% endif %}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="text-center py-3 text-muted">
+                        <p class="mb-0 small">You haven't sent any team requests yet.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

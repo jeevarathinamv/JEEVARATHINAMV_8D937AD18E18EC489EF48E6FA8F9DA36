@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}Find Team Members - College Project Team Finder{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold text-primary mb-2">
+            <i class="fa-solid fa-magnifying-glass me-2"></i>Find Potential Teammates
+        </h2>
+        <p class="text-muted">Search for classmates by department or technical skills and send project team requests.</p>
+    </div>
+</div>
+
+<!-- Search Filter Card -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body p-4">
+        <form action="{{ url_for('find_members') }}" method="GET" class="row g-3">
+            <div class="col-md-5">
+                <label for="department" class="form-label fw-semibold">Filter by Department</label>
+                <select class="form-select" id="department" name="department">
+                    <option value="">All Departments</option>
+                    <option value="Computer Science" {% if search_dept == 'Computer Science' %}selected{% endif %}>Computer Science</option>
+                    <option value="Information Technology" {% if search_dept == 'Information Technology' %}selected{% endif %}>Information Technology</option>
+                    <option value="Electronics" {% if search_dept == 'Electronics' %}selected{% endif %}>Electronics</option>
+                    <option value="Electrical" {% if search_dept == 'Electrical' %}selected{% endif %}>Electrical</option>
+                    <option value="Mechanical" {% if search_dept == 'Mechanical' %}selected{% endif %}>Mechanical</option>
+                    <option value="Civil" {% if search_dept == 'Civil' %}selected{% endif %}>Civil</option>
+                    <option value="Artificial Intelligence" {% if search_dept == 'Artificial Intelligence' %}selected{% endif %}>Artificial Intelligence</option>
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label for="skill" class="form-label fw-semibold">Filter by Skill</label>
+                <input type="text" class="form-control" id="skill" name="skill" value="{{ search_skill }}" placeholder="e.g. Python, React, Java, MySQL">
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100 fw-bold">
+                    <i class="fa-solid fa-filter me-1"></i> Search
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Student Results List -->
+<div class="row">
+    {% if students %}
+        {% for student in students %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-shadow">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px; font-size: 20px;">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title fw-bold mb-0 text-dark">{{ student.name }}</h5>
+                                <span class="badge bg-light text-primary border me-1">{{ student.department }}</span>
+                            </div>
+                        </div>
+
+                        <p class="card-text text-muted small mb-3">
+                            <i class="fa-solid fa-id-card me-1"></i>Reg No: {{ student.reg_no }}<br>
+                            <i class="fa-solid fa-envelope me-1"></i>{{ student.email }}
+                        </p>
+
+                        <div class="mb-3 flex-grow-1">
+                            <h6 class="fw-semibold text-secondary small mb-1"><i class="fa-solid fa-code me-1"></i>Skills:</h6>
+                            {% for skill in student.skills.split(',') %}
+                                <span class="badge bg-secondary-subtle text-dark border me-1 mb-1">{{ skill.strip() }}</span>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mt-auto pt-2">
+                            {% if student.id in requests_sent %}
+                                {% set status = requests_sent[student.id] %}
+                                {% if status == 'pending' %}
+                                    <button class="btn btn-warning w-100 disabled fw-bold">
+                                        <i class="fa-solid fa-clock me-1"></i> Request Pending
+                                    </button>
+                                {% elif status == 'accepted' %}
+                                    <button class="btn btn-success w-100 disabled fw-bold">
+                                        <i class="fa-solid fa-check me-1"></i> Connected
+                                    </button>
+                                {% else %}
+                                    <button class="btn btn-outline-danger w-100 disabled fw-bold">
+                                        <i class="fa-solid fa-xmark me-1"></i> Request Declined
+                                    </button>
+                                {% endif %}
+                            {% else %}
+                                <form action="{{ url_for('send_request', receiver_id=student.id) }}" method="POST">
+                                    <div class="input-group mb-2">
+                                        <input type="text" name="message" class="form-control form-control-sm" placeholder="Invite note (optional)..." value="Let's work together!">
+                                    </div>
+                                    <button type="submit" class="btn btn-outline-primary w-100 fw-bold btn-sm">
+                                        <i class="fa-solid fa-paper-plane me-1"></i> Send Team Request
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4 text-center py-5">
+                <div class="card-body">
+                    <i class="fa-solid fa-users-slash text-muted fa-4x mb-3"></i>
+                    <h4 class="fw-bold">No Students Found</h4>
+                    <p class="text-muted small">Try adjusting your search criteria or clearing filters.</p>
+                    <a href="{{ url_for('find_members') }}" class="btn btn-outline-primary btn-sm fw-bold">Clear Filters</a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
