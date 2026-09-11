@@ -1,0 +1,32 @@
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 631-326-424
+127.0.0.1 - - [11/Sep/2026 18:25:30] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Sep/2026 18:26:02] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Sep/2026 18:26:02] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [11/Sep/2026 18:26:04] "GET /register HTTP/1.1" 200 -
+127.0.0.1 - - [11/Sep/2026 18:26:04] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [11/Sep/2026 18:26:05] "[32mPOST /register HTTP/1.1[0m" 302 -
+127.0.0.1 - - [11/Sep/2026 18:26:05] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [11/Sep/2026 18:26:05] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [11/Sep/2026 18:26:06] "[32mPOST /login HTTP/1.1[0m" 302 -
+127.0.0.1 - - [11/Sep/2026 18:26:06] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [11/Sep/2026 18:26:06] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [11/Sep/2026 18:26:07] "GET /request/new HTTP/1.1" 200 -
+127.0.0.1 - - [11/Sep/2026 18:26:07] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [11/Sep/2026 18:26:08] "[32mPOST /request/new HTTP/1.1[0m" 302 -
+127.0.0.1 - - [11/Sep/2026 18:26:08] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [11/Sep/2026 18:26:08] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [11/Sep/2026 18:26:09] "[32mGET /logout HTTP/1.1[0m" 302 -
+127.0.0.1 - - [11/Sep/2026 18:26:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Sep/2026 18:26:09] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [11/Sep/2026 18:26:10] "GET /admin/login HTTP/1.1" 200 -
+127.0.0.1 - - [11/Sep/2026 18:26:10] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [11/Sep/2026 18:26:11] "[32mPOST /admin/login HTTP/1.1[0m" 302 -
+127.0.0.1 - - [11/Sep/2026 18:26:11] "GET /admin/dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [11/Sep/2026 18:26:11] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -

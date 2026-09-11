@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}New ID Card Request - ID Card Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex p-3 mb-2">
+                        <i class="bi bi-card-checklist fs-2"></i>
+                    </div>
+                    <h3 class="fw-bold">Submit ID Card Request</h3>
+                    <p class="text-muted small">Fill out the details below to submit your request</p>
+                </div>
+
+                <div class="alert alert-light border mb-4">
+                    <div class="row text-center">
+                        <div class="col-6 border-end">
+                            <span class="text-muted small d-block">Student Name</span>
+                            <span class="fw-bold text-dark">{{ student.full_name }}</span>
+                        </div>
+                        <div class="col-6">
+                            <span class="text-muted small d-block">Register Number</span>
+                            <span class="fw-bold text-primary">{{ student.register_number }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form action="{{ url_for('new_request') }}" method="POST">
+                    <div class="mb-3">
+                        <label for="card_type" class="form-label fw-semibold">Request Type <span class="text-danger">*</span></label>
+                        <select class="form-select" id="card_type" name="card_type" required>
+                            <option value="" selected disabled>-- Select ID Card Type --</option>
+                            <option value="New ID Card">New ID Card</option>
+                            <option value="Lost ID Card">Lost ID Card</option>
+                            <option value="Damaged ID Card">Damaged ID Card</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="reason" class="form-label fw-semibold">Replacement Reason / Details <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="reason" name="reason" rows="4" placeholder="Explain the reason for requesting a new/replacement ID card..." required></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary w-50 py-2">
+                            <i class="bi bi-x-circle me-1"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary w-50 py-2 fw-bold shadow-sm">
+                            <i class="bi bg-send me-1"></i> Submit Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Student ID Card Portal{% endblock %}
+
+{% block content %}
+<div class="row align-items-center py-5">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <span class="badge bg-primary-subtle text-primary mb-2 px-3 py-2 rounded-pill fw-semibold">
+            <i class="bi bi-shield-check me-1"></i> Official Student Service
+        </span>
+        <h1 class="display-5 fw-bold text-dark mb-3">Student ID Card Request & Replacement</h1>
+        <p class="lead text-muted mb-4">
+            A fast, simple, and convenient portal to apply for a new ID card, replace lost or damaged cards, and track your application status in real-time.
+        </p>
+
+        <div class="d-flex gap-3 flex-wrap">
+            {% if session.get('user_id') %}
+                {% if session.get('user_role') == 'student' %}
+                    <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary btn-lg px-4 shadow-sm">
+                        <i class="bi bi-speedometer2 me-2"></i> Go to Dashboard
+                    </a>
+                    <a href="{{ url_for('new_request') }}" class="btn btn-outline-primary btn-lg px-4">
+                        <i class="bi bi-plus-circle me-2"></i> Submit New Request
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary btn-lg px-4 shadow-sm">
+                        <i class="bi bi-speedometer2 me-2"></i> Open Admin Portal
+                    </a>
+                {% endif %}
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4 shadow-sm">
+                    <i class="bi bi-person-plus me-2"></i> Student Registration
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg px-4">
+                    <i class="bi bi-box-arrow-in-right me-2"></i> Student Login
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-primary text-white p-4">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <i class="bi bi-person-badge-fill display-1"></i>
+                    <h3 class="mt-2 fw-bold">How It Works</h3>
+                </div>
+
+                <div class="d-flex mb-3 align-items-start">
+                    <div class="bg-white text-primary rounded-circle p-2 px-3 fw-bold me-3">1</div>
+                    <div>
+                        <h5 class="mb-1">Register & Login</h5>
+                        <p class="small text-white-50 mb-0">Create an account with your register number and contact details.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex mb-3 align-items-start">
+                    <div class="bg-white text-primary rounded-circle p-2 px-3 fw-bold me-3">2</div>
+                    <div>
+                        <h5 class="mb-1">Submit Request</h5>
+                        <p class="small text-white-50 mb-0">Select request type (New, Lost, Damaged) and state the reason.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start">
+                    <div class="bg-white text-primary rounded-circle p-2 px-3 fw-bold me-3">3</div>
+                    <div>
+                        <h5 class="mb-1">Track & Collect</h5>
+                        <p class="small text-white-50 mb-0">Monitor request status (Pending &rarr; Approved &rarr; Ready &rarr; Issued).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
