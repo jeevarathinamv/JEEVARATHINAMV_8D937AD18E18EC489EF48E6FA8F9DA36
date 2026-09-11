@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration - Student Certificate Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+                <i class="fa-solid fa-user-plus fa-2x mb-2"></i>
+                <h4 class="mb-0 fw-bold">Student Registration</h4>
+                <p class="small text-white-50 mb-0">Create an account to request certificates</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('register') }}">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="full_name" class="form-label font-weight-bold">Full Name</label>
+                            <input type="text" class="form-control" id="full_name" name="full_name" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="register_no" class="form-label font-weight-bold">Register Number</label>
+                            <input type="text" class="form-control" id="register_no" name="register_no" placeholder="e.g. 21MCA001" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="department" class="form-label font-weight-bold">Department</label>
+                            <select class="form-select" id="department" name="department" required>
+                                <option value="" selected disabled>Select Department</option>
+                                <option value="Computer Applications (MCA)">Computer Applications (MCA)</option>
+                                <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Electrical & Electronics">Electrical & Electronics</option>
+                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                <option value="Business Administration (MBA)">Business Administration (MBA)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label for="email" class="form-label font-weight-bold">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="student@college.edu" required>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label for="password" class="form-label font-weight-bold">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Create password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 py-2 rounded-3 mt-2 fw-bold">
+                        <i class="fa-solid fa-check-circle me-2"></i> Register Account
+                    </button>
+                </form>
+            </div>
+            <div class="card-footer text-center bg-light py-3 rounded-bottom-4">
+                <p class="mb-0 small text-muted">Already registered? <a href="{{ url_for('login') }}" class="text-primary fw-bold">Login Here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

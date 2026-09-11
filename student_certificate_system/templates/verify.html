@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Certificate Verification - {{ cert.certificate_id if cert else 'Invalid' }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-md-8 col-lg-7">
+
+        {% if cert %}
+            <!-- Valid Certificate Card -->
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden mb-4">
+                <div class="bg-success text-white p-4 text-center">
+                    <div class="verified-badge mx-auto mb-3">
+                        <i class="fa-solid fa-circle-check fa-lg"></i>
+                        <span>CERTIFICATE VERIFIED</span>
+                    </div>
+                    <h3 class="fw-bold mb-1">Authentic Document</h3>
+                    <p class="mb-0 text-white-50">This certificate has been issued & verified by Institute of Higher Education & Research.</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <div class="table-responsive">
+                        <table class="table table-borderless table-striped align-middle mb-0">
+                            <tbody>
+                                <tr>
+                                    <th class="text-muted" style="width: 35%;">Verification Status:</th>
+                                    <td><span class="badge bg-success px-3 py-2 fs-6"><i class="fa-solid fa-shield-check me-1"></i> Valid & Authentic</span></td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Certificate ID:</th>
+                                    <td><strong class="text-primary fs-5">{{ cert.certificate_id }}</strong></td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Student Name:</th>
+                                    <td><strong class="text-dark fs-5">{{ cert.full_name }}</strong></td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Register Number:</th>
+                                    <td><span class="text-dark">{{ cert.register_no }}</span></td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Department:</th>
+                                    <td><span class="text-dark">{{ cert.department }}</span></td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Certificate Type:</th>
+                                    <td><strong class="text-dark">{{ cert.certificate_type }}</strong></td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Purpose Specified:</th>
+                                    <td><span class="text-dark">{{ cert.purpose }}</span></td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Date of Issue:</th>
+                                    <td><span class="text-dark">{{ cert.processed_at }}</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3">
+                    <p class="small text-muted mb-0">Official Digital Verification System &bull; MCA Mini Project</p>
+                </div>
+            </div>
+
+        {% else %}
+            <!-- Invalid Certificate Alert -->
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden mb-4">
+                <div class="bg-danger text-white p-4 text-center">
+                    <i class="fa-solid fa-triangle-exclamation fa-4x mb-3"></i>
+                    <h3 class="fw-bold mb-1">Certificate Not Found / Invalid</h3>
+                    <p class="mb-0 text-white-50">The requested certificate ID could not be verified in our records.</p>
+                </div>
+                <div class="card-body p-4 text-center">
+                    <p class="text-muted mb-4">Please check the certificate ID or QR code and try again. If you believe this is an error, contact the college administration.</p>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-primary">
+                        <i class="fa-solid fa-house me-1"></i> Return to Portal
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}
