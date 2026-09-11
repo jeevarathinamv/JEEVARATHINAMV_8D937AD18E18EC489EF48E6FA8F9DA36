@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}My Complaints - Lab Equipment Repair Tracker{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-7">
+        <h2 class="fw-bold text-dark"><i class="fa-solid fa-list-check me-2 text-primary"></i>My Reported Equipment Issues</h2>
+        <p class="text-muted mb-0">Track repair progress and status updates for your reported complaints.</p>
+    </div>
+    <div class="col-md-5 text-md-end mt-3 mt-md-0">
+        <a href="{{ url_for('report_problem') }}" class="btn btn-primary fw-semibold shadow-sm">
+            <i class="fa-solid fa-plus me-1"></i>Report New Issue
+        </a>
+    </div>
+</div>
+
+<!-- Search & Filter Controls -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-3">
+        <form method="GET" action="{{ url_for('view_complaints') }}" class="row g-2 align-items-center">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" name="search" class="form-control" placeholder="Search by equipment name, ID, or lab..." value="{{ search_query }}">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <select name="status" class="form-select">
+                    <option value="All" {% if status_filter == 'All' %}selected{% endif %}>All Statuses</option>
+                    <option value="Pending" {% if status_filter == 'Pending' %}selected{% endif %}>Pending</option>
+                    <option value="In Repair" {% if status_filter == 'In Repair' %}selected{% endif %}>In Repair</option>
+                    <option value="Repaired" {% if status_filter == 'Repaired' %}selected{% endif %}>Repaired</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary fw-semibold"><i class="fa-solid fa-filter me-1"></i>Filter</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Complaints List / Table -->
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        {% if complaints %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-3">#</th>
+                        <th>Equipment Name</th>
+                        <th>Lab Name</th>
+                        <th>Equipment ID</th>
+                        <th>Problem Description</th>
+                        <th>Date Reported</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in complaints %}
+                    <tr>
+                        <td class="ps-3 fw-bold text-muted">{{ loop.index }}</td>
+                        <td class="fw-semibold text-dark">{{ c.equipment_name }}</td>
+                        <td>{{ c.lab_name }}</td>
+                        <td><code class="bg-light px-2 py-1 rounded border">{{ c.equipment_id }}</code></td>
+                        <td style="max-width: 250px;" class="text-truncate" title="{{ c.problem_desc }}">{{ c.problem_desc }}</td>
+                        <td>{{ c.date_reported }}</td>
+                        <td>
+                            {% if c.status == 'Pending' %}
+                                <span class="badge badge-pending px-2 py-1"><i class="fa-solid fa-clock me-1"></i>Pending</span>
+                            {% elif c.status == 'In Repair' %}
+                                <span class="badge badge-in-repair px-2 py-1"><i class="fa-solid fa-wrench me-1"></i>In Repair</span>
+                            {% elif c.status == 'Repaired' %}
+                                <span class="badge badge-repaired px-2 py-1"><i class="fa-solid fa-circle-check me-1"></i>Repaired</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fa-solid fa-folder-open text-muted fa-3x mb-3"></i>
+            <h5 class="text-muted fw-bold">No complaints found</h5>
+            <p class="text-muted small">Try adjusting your search query or filter parameters.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
