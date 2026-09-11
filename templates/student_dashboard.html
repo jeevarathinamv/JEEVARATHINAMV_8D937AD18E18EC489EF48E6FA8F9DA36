@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - ID Card Portal{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <!-- Profile Card -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-3 h-100">
+            <div class="card-body p-4 text-center">
+                <div class="bg-primary text-white rounded-circle d-inline-flex p-3 mb-3">
+                    <i class="bi bi-person-circle fs-1"></i>
+                </div>
+                <h4 class="fw-bold mb-1">{{ student.full_name }}</h4>
+                <p class="text-primary fw-semibold mb-3">{{ student.register_number }}</p>
+                <hr>
+                <div class="text-start small">
+                    <p class="mb-2"><strong><i class="bi bi-building me-2"></i>Department:</strong> {{ student.department }}</p>
+                    <p class="mb-2"><strong><i class="bi bi-envelope me-2"></i>Email:</strong> {{ student.email }}</p>
+                    <p class="mb-0"><strong><i class="bi bi-telephone me-2"></i>Phone:</strong> {{ student.phone }}</p>
+                </div>
+                <div class="mt-4">
+                    <a href="{{ url_for('new_request') }}" class="btn btn-primary w-100 shadow-sm">
+                        <i class="bi bi-plus-circle me-1"></i> Submit ID Card Request
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Requests History & Status -->
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm rounded-3 h-100">
+            <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
+                <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-clock-history text-primary me-2"></i> Your ID Card Requests</h5>
+                <span class="badge bg-secondary rounded-pill">{{ requests|length }} Request(s)</span>
+            </div>
+            <div class="card-body p-0">
+                {% if requests %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Req ID</th>
+                                    <th>Card Type</th>
+                                    <th>Reason</th>
+                                    <th>Submitted On</th>
+                                    <th>Status</th>
+                                    <th>Admin Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for req in requests %}
+                                    <tr>
+                                        <td class="fw-bold text-secondary">#{{ req.id }}</td>
+                                        <td>
+                                            <span class="fw-semibold">{{ req.card_type }}</span>
+                                        </td>
+                                        <td class="text-truncate" style="max-width: 180px;" title="{{ req.reason }}">
+                                            {{ req.reason }}
+                                        </td>
+                                        <td class="small text-muted">{{ req.created_at }}</td>
+                                        <td>
+                                            {% if req.status == 'Pending' %}
+                                                <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i> Pending</span>
+                                            {% elif req.status == 'Approved' %}
+                                                <span class="badge bg-info text-dark"><i class="bi bi-check-circle me-1"></i> Approved</span>
+                                            {% elif req.status == 'Ready' %}
+                                                <span class="badge bg-primary"><i class="bi bi-box-seam me-1"></i> Ready</span>
+                                            {% elif req.status == 'Issued' %}
+                                                <span class="badge bg-success"><i class="bi bi-award me-1"></i> Issued</span>
+                                            {% elif req.status == 'Rejected' %}
+                                                <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i> Rejected</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="small text-muted">
+                                            {{ req.admin_remark if req.admin_remark else '-' }}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-inbox text-muted display-4"></i>
+                        <p class="text-muted mt-2">No ID card requests submitted yet.</p>
+                        <a href="{{ url_for('new_request') }}" class="btn btn-outline-primary btn-sm">
+                            Submit First Request
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
