@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Certificate Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="fw-bold text-primary mb-1"><i class="fa-solid fa-user-shield me-2"></i> Admin Approval Dashboard</h2>
+        <p class="text-muted mb-0">Manage student certificate requests, review details, and approve/reject with automated QR generation.</p>
+    </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 bg-warning bg-opacity-10 text-warning border-start border-warning border-4 shadow-sm p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-uppercase fw-bold mb-1">Pending Requests</h6>
+                    <h3 class="fw-bold mb-0 text-dark">{{ stats.pending }}</h3>
+                </div>
+                <i class="fa-solid fa-hourglass-half fa-2x"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 bg-success bg-opacity-10 text-success border-start border-success border-4 shadow-sm p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-uppercase fw-bold mb-1">Approved Certificates</h6>
+                    <h3 class="fw-bold mb-0 text-dark">{{ stats.approved }}</h3>
+                </div>
+                <i class="fa-solid fa-circle-check fa-2x"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 bg-danger bg-opacity-10 text-danger border-start border-danger border-4 shadow-sm p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-uppercase fw-bold mb-1">Rejected Requests</h6>
+                    <h3 class="fw-bold mb-0 text-dark">{{ stats.rejected }}</h3>
+                </div>
+                <i class="fa-solid fa-circle-xmark fa-2x"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Requests Table -->
+<div class="card shadow-sm">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0 fw-bold text-dark"><i class="fa-solid fa-list me-2 text-primary"></i> All Certificate Requests</h5>
+    </div>
+    <div class="card-body p-0">
+        {% if requests %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Student Details</th>
+                            <th>Certificate Type</th>
+                            <th>Purpose</th>
+                            <th>Requested Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requests %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>
+                                    <strong>{{ req.full_name }}</strong><br>
+                                    <small class="text-muted"><i class="fa-solid fa-id-card me-1"></i> {{ req.register_no }} | {{ req.department }}</small>
+                                </td>
+                                <td><span class="fw-semibold text-dark">{{ req.certificate_type }}</span></td>
+                                <td><span class="text-truncate d-inline-block" style="max-width: 200px;">{{ req.purpose }}</span></td>
+                                <td><small class="text-muted">{{ req.requested_at }}</small></td>
+                                <td>
+                                    {% if req.status == 'Pending' %}
+                                        <span class="badge bg-warning text-dark"><i class="fa-solid fa-clock me-1"></i> Pending</span>
+                                    {% elif req.status == 'Approved' %}
+                                        <span class="badge bg-success"><i class="fa-solid fa-check-circle me-1"></i> Approved</span>
+                                    {% elif req.status == 'Rejected' %}
+                                        <span class="badge bg-danger"><i class="fa-solid fa-times-circle me-1"></i> Rejected</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if req.status == 'Pending' %}
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{{ url_for('approve_request', req_id=req.id) }}" class="btn btn-success" onclick="return confirm('Approve this request and generate QR Code?')">
+                                                <i class="fa-solid fa-check me-1"></i> Approve
+                                            </a>
+                                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#rejectModal{{ req.id }}">
+                                                <i class="fa-solid fa-xmark me-1"></i> Reject
+                                            </button>
+                                        </div>
+
+                                        <!-- Reject Modal -->
+                                        <div class="modal fade" id="rejectModal{{ req.id }}" tabindex="-1" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <form method="POST" action="{{ url_for('reject_request', req_id=req.id) }}">
+                                                        <div class="modal-header bg-danger text-white">
+                                                            <h5 class="modal-title"><i class="fa-solid fa-triangle-exclamation me-2"></i> Reject Certificate Request</h5>
+                                                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body text-dark">
+                                                            <p>Provide rejection reason for <strong>{{ req.full_name }}</strong> ({{ req.certificate_type }}):</p>
+                                                            <textarea name="rejection_reason" class="form-control" rows="3" placeholder="Specify reason for rejection..." required></textarea>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-circle-xmark me-1"></i> Confirm Reject</button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% elif req.status == 'Approved' %}
+                                        <a href="{{ url_for('view_certificate', req_id=req.id) }}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fa-solid fa-eye me-1"></i> View Certificate
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted small">Rejected</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fa-solid fa-inbox text-muted fa-3x mb-3"></i>
+                <h5 class="text-muted">No Requests Available</h5>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

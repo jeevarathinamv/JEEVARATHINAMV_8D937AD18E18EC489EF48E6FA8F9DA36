@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Certificate View - {{ request_data.certificate_id }}{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Action Bar -->
+    <div class="d-flex justify-content-between align-items-center mb-4 d-print-none">
+        <a href="javascript:history.back()" class="btn btn-outline-secondary">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back
+        </a>
+        <div>
+            <button onclick="window.print()" class="btn btn-primary shadow-sm">
+                <i class="fa-solid fa-print me-1"></i> Print / Download Certificate
+            </button>
+        </div>
+    </div>
+
+    <!-- Official Certificate Document -->
+    <div class="card shadow-lg border-0 certificate-border">
+        <div class="card-body p-5 text-center">
+
+            <!-- Header -->
+            <div class="certificate-header position-relative">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="text-start">
+                        <i class="fa-solid fa-graduation-cap fa-3x text-primary"></i>
+                    </div>
+                    <div class="text-center">
+                        <h2 class="fw-bold text-dark mb-0">INSTITUTE OF HIGHER EDUCATION & RESEARCH</h2>
+                        <p class="text-muted mb-0 small">Accredited Grade 'A' | Autonomous Institution | ISO 9001:2015 Certified</p>
+                        <p class="text-muted mb-0 small">College Campus, University Road, Academic City - 600001</p>
+                    </div>
+                    <div class="certificate-seal">
+                        OFFICIAL<br>SEAL
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificate Title -->
+            <div class="my-4">
+                <h1 class="certificate-title">{{ request_data.certificate_type }}</h1>
+                <p class="text-muted">Certificate ID: <strong class="text-dark">{{ request_data.certificate_id }}</strong></p>
+            </div>
+
+            <!-- Certificate Content Body -->
+            <div class="my-5 text-dark fs-5 lh-lg px-md-4">
+                <p>This is to certify that Mr. / Ms. <strong class="text-primary fs-4">{{ request_data.full_name }}</strong>,
+                Register Number <strong class="text-dark">{{ request_data.register_no }}</strong>, is a bonafide student of the Department of
+                <strong class="text-dark">{{ request_data.department }}</strong>.</p>
+
+                <p>This certificate is issued upon student's request for the purpose of
+                <em class="text-dark fw-semibold">"{{ request_data.purpose }}"</em>.</p>
+
+                <p class="mb-0">During their tenure, their conduct and character have been found to be <strong class="text-success">GOOD</strong>.</p>
+            </div>
+
+            <!-- Footer & QR Code Section -->
+            <div class="row align-items-end mt-5 pt-4 border-top">
+                <div class="col-4 text-center">
+                    <p class="mb-1 text-muted small">Date of Issue</p>
+                    <p class="fw-bold text-dark">{{ request_data.processed_at or 'N/A' }}</p>
+                </div>
+
+                <div class="col-4 text-center">
+                    <div class="p-2 bg-white rounded border d-inline-block shadow-sm">
+                        <img src="{{ url_for('static', filename=request_data.qr_code_path) }}" alt="Verification QR Code" width="130" height="130">
+                    </div>
+                    <p class="small text-muted mt-1 mb-0"><i class="fa-solid fa-qrcode me-1"></i> Scan to Verify</p>
+                </div>
+
+                <div class="col-4 text-center">
+                    <div class="mb-4" style="border-bottom: 2px solid #333; width: 80%; margin: 0 auto;"></div>
+                    <p class="fw-bold mb-0 text-dark">Principal / Registrar</p>
+                    <p class="text-muted small mb-0">Authorized Signatory</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+@media print {
+    .d-print-none, navbar, footer {
+        display: none !important;
+    }
+    body {
+        background-color: #fff !important;
+    }
+    .certificate-border {
+        box-shadow: none !important;
+        border: 8px double #1a365d !important;
+    }
+}
+</style>
+{% endblock %}
