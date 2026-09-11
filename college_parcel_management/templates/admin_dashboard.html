@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - College Parcel Management System{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Header & Action Row -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-2 border-bottom">
+        <div>
+            <h2 class="fw-bold text-dark mb-1"><i class="bi bi-speedometer2 text-primary me-2"></i> Admin Dashboard</h2>
+            <p class="text-muted small mb-0">Manage incoming parcel entries, student registrations, and collection statuses.</p>
+        </div>
+        <div class="mt-3 mt-md-0">
+            <button class="btn btn-primary rounded-pill px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#addParcelModal">
+                <i class="bi bi-plus-circle-fill me-1"></i> New Parcel Entry
+            </button>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm card-stat bg-white p-3">
+                <div class="d-flex align-items-center">
+                    <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-3 me-3">
+                        <i class="bi bi-box-seam fs-3"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted small mb-1 fw-semibold">Total Parcels</h6>
+                        <h3 class="fw-bold text-dark mb-0">{{ total_parcels }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm card-stat bg-white p-3">
+                <div class="d-flex align-items-center">
+                    <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-3 me-3">
+                        <i class="bi bi-clock-history fs-3"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted small mb-1 fw-semibold">Pending Collection</h6>
+                        <h3 class="fw-bold text-warning mb-0">{{ pending_parcels }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm card-stat bg-white p-3">
+                <div class="d-flex align-items-center">
+                    <div class="bg-success bg-opacity-10 text-success p-3 rounded-3 me-3">
+                        <i class="bi bi-check-circle fs-3"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted small mb-1 fw-semibold">Collected</h6>
+                        <h3 class="fw-bold text-success mb-0">{{ collected_parcels }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm card-stat bg-white p-3">
+                <div class="d-flex align-items-center">
+                    <div class="bg-info bg-opacity-10 text-info p-3 rounded-3 me-3">
+                        <i class="bi bi-people fs-3"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted small mb-1 fw-semibold">Total Students</h6>
+                        <h3 class="fw-bold text-dark mb-0">{{ total_students }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-3">
+            <form action="{{ url_for('admin_dashboard') }}" method="GET" class="row g-2 align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" name="search" class="form-control border-start-0" placeholder="Search by Reg No, Tracking No, Courier or Student Name..." value="{{ search_query }}">
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <select name="status" class="form-select">
+                        <option value="">-- All Collection Statuses --</option>
+                        <option value="Pending" {% if status_filter == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="Collected" {% if status_filter == 'Collected' %}selected{% endif %}>Collected</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-secondary w-100"><i class="bi bi-funnel me-1"></i> Filter</button>
+                    {% if search_query or status_filter %}
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-danger" title="Clear Filter"><i class="bi bi-x-lg"></i></a>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Parcel Records Table -->
+    <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+        <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold text-dark mb-0"><i class="bi bi-list-ul text-primary me-2"></i> Master Parcel Records</h5>
+            <span class="badge bg-light text-dark fw-normal">Showing {{ parcels|length }} entries</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">S.No</th>
+                        <th>Student Details</th>
+                        <th>Courier Name</th>
+                        <th>Tracking / Parcel No</th>
+                        <th>Arrival Date</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if parcels %}
+                        {% for parcel in parcels %}
+                            <tr>
+                                <td class="ps-4 text-muted small fw-semibold">{{ loop.index }}</td>
+                                <td>
+                                    {% if parcel.student_name %}
+                                        <div class="fw-bold text-dark">{{ parcel.student_name }}</div>
+                                        <div class="text-muted small"><span class="badge bg-secondary bg-opacity-10 text-dark">{{ parcel.reg_no }}</span> | {{ parcel.department }}</div>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ parcel.reg_no }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="fw-semibold text-dark"><i class="bi bi-truck text-muted me-1"></i> {{ parcel.courier_name }}</td>
+                                <td><code class="fw-bold text-primary">{{ parcel.tracking_no }}</code></td>
+                                <td class="text-muted small"><i class="bi bi-calendar3 me-1"></i> {{ parcel.arrival_date }}</td>
+                                <td>
+                                    {% if parcel.status == 'Pending' %}
+                                        <span class="badge badge-pending px-3 py-2 rounded-pill"><i class="bi bi-hourglass-split me-1"></i> Pending</span>
+                                    {% else %}
+                                        <span class="badge badge-collected px-3 py-2 rounded-pill"><i class="bi bi-check-circle-fill me-1"></i> Collected</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end pe-4">
+                                    <form action="{{ url_for('update_status', parcel_id=parcel.id) }}" method="POST" class="d-inline">
+                                        {% if parcel.status == 'Pending' %}
+                                            <input type="hidden" name="status" value="Collected">
+                                            <button type="submit" class="btn btn-sm btn-success rounded-pill px-3 shadow-sm" onclick="return confirm('Mark parcel as Collected?');">
+                                                <i class="bi bi-check2 me-1"></i> Mark Collected
+                                            </button>
+                                        {% else %}
+                                            <input type="hidden" name="status" value="Pending">
+                                            <button type="submit" class="btn btn-sm btn-outline-warning rounded-pill px-3" onclick="return confirm('Revert status back to Pending?');">
+                                                <i class="bi bi-arrow-counterclockwise me-1"></i> Mark Pending
+                                            </button>
+                                        {% endif %}
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary opacity-50"></i>
+                                No parcel records found matching your query.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: New Parcel Entry -->
+<div class="modal fade" id="addParcelModal" tabindex="-1" aria-labelledby="addParcelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header bg-primary text-white border-0 py-3">
+                <h5 class="modal-title fw-bold" id="addParcelModalLabel"><i class="bi bi-box-seam-fill me-2"></i> Parcel Entry Form</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ url_for('add_parcel') }}" method="POST">
+                <div class="modal-body p-4">
+
+                    <div class="mb-3">
+                        <label for="reg_no" class="form-label fw-semibold">Select Registered Student</label>
+                        <input class="form-control text-uppercase" list="studentOptions" id="reg_no" name="reg_no" placeholder="Type Register Number or Student Name..." required>
+                        <datalist id="studentOptions">
+                            {% for student in students %}
+                                <option value="{{ student.reg_no }}">{{ student.name }} ({{ student.department }})</option>
+                            {% endfor %}
+                        </datalist>
+                        <div class="form-text">Type or select the register number of the recipient student.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="tracking_no" class="form-label fw-semibold">Parcel / Tracking Number</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-barcode text-muted"></i></span>
+                            <input type="text" class="form-control" id="tracking_no" name="tracking_no" placeholder="e.g. TRK987654321" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="courier_name" class="form-label fw-semibold">Courier / Service Provider Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-truck text-muted"></i></span>
+                            <input type="text" class="form-control" id="courier_name" name="courier_name" placeholder="e.g. Blue Dart, Amazon, DTDC" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="arrival_date" class="form-label fw-semibold">Arrival Date</label>
+                            <input type="date" class="form-control" id="arrival_date" name="arrival_date" value="{{ today_date }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="status" class="form-label fw-semibold">Initial Status</label>
+                            <select class="form-select" id="status" name="status">
+                                <option value="Pending" selected>Pending</option>
+                                <option value="Collected">Collected</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer border-0 p-3 bg-light rounded-bottom-4">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm"><i class="bi bi-check-lg me-1"></i> Save Parcel Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
