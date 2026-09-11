@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - College Parcel Management System{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-4 p-sm-5">
+                    <div class="text-center mb-4">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="bi bi-person-plus fs-2"></i>
+                        </div>
+                        <h3 class="fw-bold text-dark">Student Registration</h3>
+                        <p class="text-muted small">Create an account to track your incoming campus parcels</p>
+                    </div>
+
+                    <form action="{{ url_for('register') }}" method="POST">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="name" class="form-label fw-semibold">Full Name</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                                    <input type="text" class="form-control border-start-0 bg-light" id="name" name="name" placeholder="e.g. John Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="reg_no" class="form-label fw-semibold">Register Number</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-card-heading text-muted"></i></span>
+                                    <input type="text" class="form-control border-start-0 bg-light text-uppercase" id="reg_no" name="reg_no" placeholder="e.g. REG202401" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="department" class="form-label fw-semibold">Department</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-building text-muted"></i></span>
+                                    <input type="text" class="form-control border-start-0 bg-light" id="department" name="department" placeholder="e.g. Computer Science (MCA)" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label fw-semibold">Phone Number</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-telephone text-muted"></i></span>
+                                    <input type="tel" class="form-control border-start-0 bg-light" id="phone" name="phone" placeholder="e.g. 9876543210" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-muted"></i></span>
+                                    <input type="email" class="form-control border-start-0 bg-light" id="email" name="email" placeholder="e.g. student@college.edu" required>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="password" class="form-label fw-semibold">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                                    <input type="password" class="form-control border-start-0 bg-light" id="password" name="password" placeholder="Create a strong password" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill fw-semibold shadow-sm">
+                                <i class="bi bi-person-check me-1"></i> Register Student Account
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-4 pt-3 border-top text-center">
+                        <p class="text-muted small mb-0">Already registered? <a href="{{ url_for('login') }}" class="text-primary fw-semibold text-decoration-none">Log in here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
