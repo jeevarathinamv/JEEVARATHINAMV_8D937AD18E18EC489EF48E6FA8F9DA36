@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - College Project Team Finder{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center fw-bold text-primary mb-3">
+                    <i class="fa-solid fa-user-plus me-2"></i>Student Registration
+                </h3>
+                <p class="text-center text-muted small mb-4">Create an account to join or form project teams</p>
+
+                <form action="{{ url_for('register') }}" method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="e.g. Alex Johnson" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="reg_no" class="form-label fw-semibold">Register Number</label>
+                        <input type="text" class="form-control" id="reg_no" name="reg_no" placeholder="e.g. 710020104001" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="department" class="form-label fw-semibold">Department</label>
+                        <select class="form-select" id="department" name="department" required>
+                            <option value="" disabled selected>Select Department</option>
+                            <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics & Communication">Electronics & Communication</option>
+                            <option value="Electrical & Electronics">Electrical & Electronics</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Artificial Intelligence & Data Science">Artificial Intelligence & Data Science</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="skills" class="form-label fw-semibold">Skills (Comma-separated)</label>
+                        <input type="text" class="form-control" id="skills" name="skills" placeholder="e.g. Python, React, Flask, Machine Learning" required>
+                        <div class="form-text">List your technical skills separated by commas.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="e.g. alex@college.edu" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-semibold">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mt-2">
+                        <i class="fa-solid fa-user-check me-2"></i>Register
+                    </button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <span class="text-muted small">Already have an account?</span>
+                    <a href="{{ url_for('login') }}" class="small fw-bold text-decoration-none ms-1">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - College Project Team Finder{% endblock %}
+
+{% block content %}
+<div class="row align-items-center py-5">
+    <div class="col-lg-6">
+        <h1 class="display-5 fw-bold text-primary mb-3">Find Your Ideal Project Teammates easily!</h1>
+        <p class="lead text-secondary mb-4">
+            Connect with students across departments, showcase your skill sets, send team invitations, and collaborate seamlessly on final year or mini projects.
+        </p>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            {% if session.get('student_id') %}
+                <a href="{{ url_for('find_members') }}" class="btn btn-primary btn-lg px-4 me-md-2">
+                    <i class="fa-solid fa-magnifying-glass me-2"></i>Find Teammates
+                </a>
+                <a href="{{ url_for('teams') }}" class="btn btn-outline-secondary btn-lg px-4">
+                    <i class="fa-solid fa-people-group me-2"></i>My Team
+                </a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4 me-md-2">
+                    <i class="fa-solid fa-user-plus me-2"></i>Register Now
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg px-4">
+                    <i class="fa-solid fa-right-to-bracket me-2"></i>Student Login
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-6 text-center mt-4 mt-lg-0">
+        <div class="card border-0 shadow-lg p-4 bg-white rounded-4">
+            <i class="fa-solid fa-network-wired text-primary fa-5x mb-3"></i>
+            <h4 class="fw-bold">Smart Team Collaboration</h4>
+            <p class="text-muted small">Search students by technical skills (Python, Java, Web Dev, AI) or Department (CSE, IT, ECE, EEE, Mech).</p>
+        </div>
+    </div>
+</div>
+
+<div class="row text-center mt-5">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body">
+                <i class="fa-solid fa-id-card text-success fa-2x mb-3"></i>
+                <h5 class="card-title fw-bold">1. Create Profile</h5>
+                <p class="card-text text-muted small">Register with your Register Number, Department, and list your top technical skills.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body">
+                <i class="fa-solid fa-user-tag text-info fa-2x mb-3"></i>
+                <h5 class="card-title fw-bold">2. Search & Connect</h5>
+                <p class="card-text text-muted small">Search students filtered by skill set or department and send instant team requests.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body">
+                <i class="fa-solid fa-people-joint text-warning fa-2x mb-3"></i>
+                <h5 class="card-title fw-bold">3. Form Project Team</h5>
+                <p class="card-text text-muted small">Accept incoming team invitations, form project teams, and track team members effortlessly.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

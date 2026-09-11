@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - College Project Team Finder{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow border-0 rounded-4 mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px; font-size: 24px;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0 fw-bold">{{ student.name }}</h3>
+                        <p class="text-muted mb-0 small"><i class="fa-solid fa-id-card me-1"></i>Reg No: {{ student.reg_no }} | <i class="fa-solid fa-envelope me-1"></i>{{ student.email }}</p>
+                    </div>
+                </div>
+
+                <!-- Current Team Info Badge -->
+                {% if my_team %}
+                    <div class="alert alert-success d-flex align-items-center shadow-sm rounded-3">
+                        <i class="fa-solid fa-people-group fa-2x me-3"></i>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Current Team: {{ my_team.team_name }}</h6>
+                            <span class="small">Project Title: <strong>{{ my_team.project_title }}</strong></span>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="alert alert-secondary d-flex align-items-center rounded-3">
+                        <i class="fa-solid fa-circle-info fa-lg me-3 text-secondary"></i>
+                        <div>
+                            <span class="small fw-semibold">Status: Not in any project team yet.</span>
+                            <a href="{{ url_for('find_members') }}" class="alert-link ms-2 small">Find Teammates</a>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <hr class="my-4">
+
+                <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-user-pen me-2"></i>Update Profile Details</h5>
+
+                <form action="{{ url_for('profile') }}" method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input type="text" class="form-control bg-light" value="{{ student.name }}" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Register Number</label>
+                            <input type="text" class="form-control bg-light" value="{{ student.reg_no }}" readonly>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="department" class="form-label fw-semibold">Department</label>
+                        <select class="form-select" id="department" name="department" required>
+                            <option value="Computer Science & Engineering" {% if student.department == 'Computer Science & Engineering' %}selected{% endif %}>Computer Science & Engineering</option>
+                            <option value="Information Technology" {% if student.department == 'Information Technology' %}selected{% endif %}>Information Technology</option>
+                            <option value="Electronics & Communication" {% if student.department == 'Electronics & Communication' %}selected{% endif %}>Electronics & Communication</option>
+                            <option value="Electrical & Electronics" {% if student.department == 'Electrical & Electronics' %}selected{% endif %}>Electrical & Electronics</option>
+                            <option value="Mechanical Engineering" {% if student.department == 'Mechanical Engineering' %}selected{% endif %}>Mechanical Engineering</option>
+                            <option value="Civil Engineering" {% if student.department == 'Civil Engineering' %}selected{% endif %}>Civil Engineering</option>
+                            <option value="Artificial Intelligence & Data Science" {% if student.department == 'Artificial Intelligence & Data Science' %}selected{% endif %}>Artificial Intelligence & Data Science</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="skills" class="form-label fw-semibold">Technical Skills</label>
+                        <input type="text" class="form-control" id="skills" name="skills" value="{{ student.skills }}" required>
+                        <div class="form-text">Update your skills separated by commas (e.g. Python, Java, MySQL, React).</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input type="email" class="form-control bg-light" value="{{ student.email }}" readonly>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary fw-bold px-4">
+                        <i class="fa-solid fa-floppy-disk me-2"></i>Save Changes
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
