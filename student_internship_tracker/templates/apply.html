@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}New Internship Application - Student Internship Document Tracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card card-custom shadow border-0 mt-2">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex align-items-center mb-4">
+                    <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary btn-sm me-3"><i class="bi bi-arrow-left"></i> Back</a>
+                    <h3 class="fw-bold mb-0">Apply for Internship</h3>
+                </div>
+
+                <form method="POST" action="{{ url_for('apply_internship') }}">
+                    <div class="mb-3">
+                        <label for="company_name" class="form-label fw-semibold">Company / Organization Name</label>
+                        <input type="text" class="form-control" id="company_name" name="company_name" placeholder="e.g. Google, Microsoft, TCS, Infosys" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="internship_role" class="form-label fw-semibold">Internship Role / Position</label>
+                        <input type="text" class="form-control" id="internship_role" name="internship_role" placeholder="e.g. Software Engineer Intern, Data Analyst Intern" required>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="start_date" class="form-label fw-semibold">Start Date</label>
+                            <input type="date" class="form-control" id="start_date" name="start_date" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="end_date" class="form-label fw-semibold">End Date</label>
+                            <input type="date" class="form-control" id="end_date" name="end_date" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="application_date" class="form-label fw-semibold">Application Date</label>
+                        <input type="date" class="form-control" id="application_date" name="application_date" value="{{ today }}" required>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary py-2 fw-bold shadow-sm">Save & Proceed to Upload Documents</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

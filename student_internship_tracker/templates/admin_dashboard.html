@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Student Internship Document Tracker{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-1"><i class="bi bi-shield-lock me-2 text-primary"></i>Admin Dashboard</h3>
+        <p class="text-muted small mb-0">Verify student internship applications and submitted documents</p>
+    </div>
+</div>
+
+<!-- Metrics Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <a href="{{ url_for('admin_dashboard') }}" class="text-decoration-none">
+            <div class="card card-custom stat-card bg-white shadow-sm p-3">
+                <div class="text-muted small fw-semibold">TOTAL APPLICATIONS</div>
+                <div class="fs-2 fw-bold text-dark">{{ metrics.total }}</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ url_for('admin_dashboard', status='Pending') }}" class="text-decoration-none">
+            <div class="card card-custom stat-card stat-pending bg-white shadow-sm p-3">
+                <div class="text-muted small fw-semibold">PENDING APPROVAL</div>
+                <div class="fs-2 fw-bold text-warning">{{ metrics.pending }}</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ url_for('admin_dashboard', status='Approved') }}" class="text-decoration-none">
+            <div class="card card-custom stat-card stat-approved bg-white shadow-sm p-3">
+                <div class="text-muted small fw-semibold">APPROVED</div>
+                <div class="fs-2 fw-bold text-success">{{ metrics.approved }}</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ url_for('admin_dashboard', status='Rejected') }}" class="text-decoration-none">
+            <div class="card card-custom stat-card stat-rejected bg-white shadow-sm p-3">
+                <div class="text-muted small fw-semibold">REJECTED</div>
+                <div class="fs-2 fw-bold text-danger">{{ metrics.rejected }}</div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Applications Table Card -->
+<div class="card card-custom shadow-sm border-0">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Student Applications</h5>
+
+            <!-- Status Filter -->
+            <div class="btn-group btn-group-sm" role="group">
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary {% if filter_status == 'All' %}active{% endif %}">All</a>
+                <a href="{{ url_for('admin_dashboard', status='Pending') }}" class="btn btn-outline-secondary {% if filter_status == 'Pending' %}active{% endif %}">Pending</a>
+                <a href="{{ url_for('admin_dashboard', status='Approved') }}" class="btn btn-outline-secondary {% if filter_status == 'Approved' %}active{% endif %}">Approved</a>
+                <a href="{{ url_for('admin_dashboard', status='Rejected') }}" class="btn btn-outline-secondary {% if filter_status == 'Rejected' %}active{% endif %}">Rejected</a>
+            </div>
+        </div>
+
+        {% if applications %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Student Details</th>
+                            <th>Company & Role</th>
+                            <th>Applied Date</th>
+                            <th>App Status</th>
+                            <th>Docs Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app in applications %}
+                            <tr>
+                                <td>
+                                    <div class="fw-bold">{{ app.student_name }}</div>
+                                    <div class="small text-muted">{{ app.register_number }} ({{ app.department }})</div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">{{ app.company_name }}</div>
+                                    <div class="small text-muted">{{ app.internship_role }}</div>
+                                </td>
+                                <td class="small text-muted">{{ app.application_date }}</td>
+                                <td>
+                                    <span class="badge
+                                        {% if app.status == 'Approved' %}bg-success
+                                        {% elif app.status == 'Rejected' %}bg-danger
+                                        {% else %}bg-warning text-dark{% endif %}">
+                                        {{ app.status }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% set doc_count = app.documents|length %}
+                                    {% set verified_count = app.documents|selectattr('status', 'equalto', 'Verified')|list|length %}
+                                    <span class="small fw-semibold">{{ verified_count }}/{{ doc_count }} Verified</span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('admin_view_application', application_id=app.id) }}" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i> Verify Docs
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-folder2-open fs-1 d-block mb-2"></i>
+                <p class="mb-0">No internship applications found for status: <strong>{{ filter_status }}</strong></p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
