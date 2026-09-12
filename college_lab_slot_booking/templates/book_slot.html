@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Lab Slot - College Lab Slot Booking{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white py-3">
+                <h4 class="mb-0 fw-bold"><i class="fa-solid me-2"></i>Lab Slot Booking Request</h4>
+                <small class="text-white-50">Fill in details to submit your booking request</small>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ url_for('book_slot') }}" method="POST">
+                    <div class="mb-3">
+                        <label for="lab_id" class="form-label fw-semibold">Select Laboratory</label>
+                        <select class="form-select" id="lab_id" name="lab_id" required>
+                            <option value="" disabled selected>-- Select Lab --</option>
+                            {% for lab in labs %}
+                                <option value="{{ lab.id }}">{{ lab.lab_name }} ({{ lab.lab_code }}) - Capacity: {{ lab.capacity }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="booking_date" class="form-label fw-semibold">Select Date</label>
+                            <input type="date" class="form-control" id="booking_date" name="booking_date" min="{{ today_date }}" value="{{ today_date }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="time_slot_id" class="form-label fw-semibold">Select Time Slot</label>
+                            <select class="form-select" id="time_slot_id" name="time_slot_id" required>
+                                <option value="" disabled selected>-- Select Time Slot --</option>
+                                {% for slot in time_slots %}
+                                    <option value="{{ slot.id }}">{{ slot.slot_label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="purpose" class="form-label fw-semibold">Purpose of Booking</label>
+                        <textarea class="form-control" id="purpose" name="purpose" rows="3" placeholder="e.g. MCA Final Year Project Experiments / Machine Learning Model Training" required></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-custom">
+                            <i class="fa-solid me-1"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-custom shadow-sm">
+                            <i class="fa-solid me-1"></i> Submit Booking Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

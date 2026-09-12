@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Laboratories - Admin{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="fw-bold text-dark"><i class="fa-solid me-2 text-primary"></i>Manage Laboratories</h2>
+        <p class="text-muted">Add new labs or delete existing laboratories available for student booking.</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Add Lab Form -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white py-3">
+                <h5 class="mb-0 fw-bold"><i class="fa-solid me-2"></i>Add New Lab</h5>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ url_for('manage_labs') }}" method="POST">
+                    <input type="hidden" name="action" value="add">
+                    <div class="mb-3">
+                        <label for="lab_name" class="form-label fw-semibold">Lab Name</label>
+                        <input type="text" class="form-control" id="lab_name" name="lab_name" placeholder="Cyber Security Lab" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="lab_code" class="form-label fw-semibold">Lab Code</label>
+                        <input type="text" class="form-control" id="lab_code" name="lab_code" placeholder="CSL-404" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="capacity" class="form-label fw-semibold">Capacity (Computers)</label>
+                        <input type="number" class="form-control" id="capacity" name="capacity" value="30" min="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label fw-semibold">Location / Building</label>
+                        <input type="text" class="form-control" id="location" name="location" placeholder="Block B, 3rd Floor" required>
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-custom shadow-sm"><i class="fa-solid me-1"></i> Add Laboratory</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Labs Table -->
+    <div class="col-md-8 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold"><i class="fa-solid me-2 text-primary"></i>Existing Laboratories</h5>
+            </div>
+            <div class="card-body p-0">
+                {% if labs %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Lab Name</th>
+                                    <th>Lab Code</th>
+                                    <th>Capacity</th>
+                                    <th>Location</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for lab in labs %}
+                                    <tr>
+                                        <td><strong>#{{ lab.id }}</strong></td>
+                                        <td class="fw-bold text-dark">{{ lab.lab_name }}</td>
+                                        <td><span class="badge bg-light text-dark border">{{ lab.lab_code }}</span></td>
+                                        <td><i class="fa-solid me-1 text-secondary"></i>{{ lab.capacity }} Systems</td>
+                                        <td>{{ lab.location }}</td>
+                                        <td class="text-center">
+                                            <form action="{{ url_for('manage_labs') }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this lab?');">
+                                                <input type="hidden" name="action" value="delete">
+                                                <input type="hidden" name="lab_id" value="{{ lab.id }}">
+                                                <button type="submit" class="btn btn-outline-danger btn-sm shadow-sm"><i class="fa-solid me-1"></i> Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <p class="text-muted mb-0">No laboratories found. Add one above!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
