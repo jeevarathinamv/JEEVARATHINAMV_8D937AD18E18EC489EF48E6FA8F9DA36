@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify Application - Student Internship Document Tracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <!-- Application Overview Card -->
+        <div class="card card-custom shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                    <div>
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm mb-2"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+                        <h3 class="fw-bold mb-0">Verify Application #{{ app_data.id }}</h3>
+                    </div>
+                    <div>
+                        <!-- Update Application Status Form -->
+                        <form method="POST" action="{{ url_for('update_application_status', application_id=app_data.id) }}" class="d-flex align-items-center gap-2">
+                            <label class="form-label mb-0 fw-semibold small">App Status:</label>
+                            <select name="status" class="form-select form-select-sm" style="width: 140px;">
+                                <option value="Pending" {% if app_data.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                <option value="Approved" {% if app_data.status == 'Approved' %}selected{% endif %}>Approved</option>
+                                <option value="Rejected" {% if app_data.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                            </select>
+                            <button type="submit" class="btn btn-dark btn-sm">Update</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6 border-end">
+                        <h6 class="fw-bold text-primary mb-2"><i class="bi bi-person me-1"></i>Student Details</h6>
+                        <ul class="list-unstyled mb-0 small">
+                            <li><strong>Name:</strong> {{ app_data.student_name }}</li>
+                            <li><strong>Register No:</strong> {{ app_data.register_number }}</li>
+                            <li><strong>Department:</strong> {{ app_data.department }}</li>
+                            <li><strong>Email:</strong> {{ app_data.email }}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-primary mb-2"><i class="bi bi-building me-1"></i>Internship Details</h6>
+                        <ul class="list-unstyled mb-0 small">
+                            <li><strong>Company:</strong> {{ app_data.company_name }}</li>
+                            <li><strong>Role:</strong> {{ app_data.internship_role }}</li>
+                            <li><strong>Duration:</strong> {{ app_data.start_date }} to {{ app_data.end_date }}</li>
+                            <li><strong>Applied Date:</strong> {{ app_data.application_date }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Uploaded Documents Verification List -->
+        <div class="card card-custom shadow-sm border-0">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-file-earmark-check me-2"></i>Uploaded Documents Verification</h5>
+
+                {% if documents %}
+                    <div class="row g-3">
+                        {% for doc in documents %}
+                            <div class="col-md-12">
+                                <div class="card border p-3">
+                                    <div class="row align-items-center g-3">
+                                        <div class="col-md-3">
+                                            <div class="fw-bold">{{ doc.document_type }}</div>
+                                            <span class="badge mt-1
+                                                {% if doc.status == 'Verified' %}bg-success
+                                                {% elif doc.status == 'Rejected' %}bg-danger
+                                                {% else %}bg-warning text-dark{% endif %}">
+                                                {{ doc.status }}
+                                            </span>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <a href="{{ url_for('view_file', filename=doc.file_path) }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                                <i class="bi bi-file-earmark-arrow-down me-1"></i> View / Download Document
+                                            </a>
+                                            <div class="small text-muted mt-1">{{ doc.original_filename }}</div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <!-- Verification & Remark Form -->
+                                            <form method="POST" action="{{ url_for('verify_document', doc_id=doc.id) }}" class="row g-2 align-items-center">
+                                                <input type="hidden" name="application_id" value="{{ app_data.id }}">
+                                                <div class="col-md-4">
+                                                    <select name="status" class="form-select form-select-sm">
+                                                        <option value="Verified" {% if doc.status == 'Verified' %}selected{% endif %}>Verify</option>
+                                                        <option value="Rejected" {% if doc.status == 'Rejected' %}selected{% endif %}>Reject</option>
+                                                        <option value="Pending" {% if doc.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <input type="text" name="remarks" class="form-control form-control-sm" placeholder="Add remark..." value="{{ doc.remarks or '' }}">
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <button type="submit" class="btn btn-success btn-sm w-100 fw-semibold">Save</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        <i class="bi bi-file-earmark-x fs-1 d-block mb-2"></i>
+                        <p class="mb-0">No documents have been uploaded by the student yet.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard - Student Internship Document Tracker{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Profile Summary -->
+    <div class="col-md-4">
+        <div class="card card-custom shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <div class="text-center mb-3">
+                    <div class="fs-1 text-primary"><i class="bi bi-person-badge"></i></div>
+                    <h4 class="fw-bold mb-1">{{ student.name }}</h4>
+                    <span class="badge bg-secondary mb-2">{{ student.register_number }}</span>
+                    <p class="text-muted small mb-0">{{ student.department }}</p>
+                    <p class="text-muted small"><i class="bi bi-envelope me-1"></i>{{ student.email }}</p>
+                </div>
+                <hr>
+                <div class="d-grid">
+                    <a href="{{ url_for('apply_internship') }}" class="btn btn-primary fw-bold py-2 shadow-sm">
+                        <i class="bi bi-plus-circle me-1"></i> New Application
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Applications & Document Tracking -->
+    <div class="col-md-8">
+        <div class="card card-custom shadow-sm border-0">
+            <div class="card-body p-4">
+                <h4 class="fw-bold mb-3"><i class="bi bi-journal-text me-2"></i>My Internship Applications</h4>
+
+                {% if applications %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Company & Role</th>
+                                    <th>Dates</th>
+                                    <th>App Status</th>
+                                    <th>Documents Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for app in applications %}
+                                    <tr>
+                                        <td>
+                                            <div class="fw-bold">{{ app.company_name }}</div>
+                                            <div class="small text-muted">{{ app.internship_role }}</div>
+                                        </td>
+                                        <td class="small">
+                                            <div>{{ app.start_date }}</div>
+                                            <div class="text-muted">to {{ app.end_date }}</div>
+                                        </td>
+                                        <td>
+                                            <span class="badge
+                                                {% if app.status == 'Approved' %}bg-success
+                                                {% elif app.status == 'Rejected' %}bg-danger
+                                                {% else %}bg-warning text-dark{% endif %}">
+                                                {{ app.status }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            {% set doc_count = app.documents|length %}
+                                            {% set verified_count = app.documents|selectattr('status', 'equalto', 'Verified')|list|length %}
+                                            {% set rejected_count = app.documents|selectattr('status', 'equalto', 'Rejected')|list|length %}
+
+                                            <div class="small">
+                                                <span class="fw-semibold">{{ doc_count }}/5 Uploaded</span>
+                                            </div>
+                                            {% if rejected_count > 0 %}
+                                                <span class="badge bg-danger">Action Required</span>
+                                            {% elif verified_count == 5 %}
+                                                <span class="badge bg-success">All Verified</span>
+                                            {% else %}
+                                                <span class="badge bg-info text-dark">Under Review</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <a href="{{ url_for('upload_documents', application_id=app.id) }}" class="btn btn-outline-primary btn-sm">
+                                                <i class="bi bi-upload me-1"></i> Manage Docs
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                        <p class="mb-2">No internship applications submitted yet.</p>
+                        <a href="{{ url_for('apply_internship') }}" class="btn btn-primary btn-sm">Create Application</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

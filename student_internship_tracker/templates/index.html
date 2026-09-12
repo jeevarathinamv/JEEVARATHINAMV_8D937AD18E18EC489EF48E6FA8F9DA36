@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Student Internship Document Tracker{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center text-white shadow-sm">
+    <h1 class="display-4 fw-bold mb-3">Student Internship Document Tracker</h1>
+    <p class="lead mb-4">Streamlining college internship applications, document verification, and real-time status tracking.</p>
+    {% if not session.get('user_id') %}
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('login') }}" class="btn btn-light text-primary btn-lg px-4 fw-bold shadow-sm">Student / Admin Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg px-4 fw-bold shadow-sm">Register as Student</a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="row g-4 my-2">
+    <div class="col-md-4">
+        <div class="card card-custom h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="fs-1 text-primary mb-3"><i class="bi bi-file-earmark-plus"></i></div>
+                <h5 class="card-title fw-bold">1. Apply Online</h5>
+                <p class="card-text text-muted">Fill in your company details, internship role, start date, and end date to create an application.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-custom h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="fs-1 text-primary mb-3"><i class="bi bi-cloud-upload"></i></div>
+                <h5 class="card-title fw-bold">2. Upload Documents</h5>
+                <p class="card-text text-muted">Easily upload Resume, College ID, Offer Letter, Internship Certificate, and other required documents.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-custom h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="fs-1 text-primary mb-3"><i class="bi bi-check-circle"></i></div>
+                <h5 class="card-title fw-bold">3. Verification & Tracking</h5>
+                <p class="card-text text-muted">Admins verify uploaded documents with remarks, and students track verification status in real time.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

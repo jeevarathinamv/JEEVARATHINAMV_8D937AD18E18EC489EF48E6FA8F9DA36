@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Documents - Student Internship Document Tracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="card card-custom shadow border-0 mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                    <div>
+                        <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary btn-sm mb-2"><i class="bi bi-arrow-left"></i> Dashboard</a>
+                        <h3 class="fw-bold mb-0">Upload Internship Documents</h3>
+                    </div>
+                    <span class="badge rounded-pill fs-6
+                        {% if app_data.status == 'Approved' %}bg-success
+                        {% elif app_data.status == 'Rejected' %}bg-danger
+                        {% else %}bg-warning text-dark{% endif %}">
+                        Application Status: {{ app_data.status }}
+                    </span>
+                </div>
+
+                <div class="bg-light p-3 rounded mb-4">
+                    <div class="row g-2 text-muted small">
+                        <div class="col-md-6"><strong>Company:</strong> {{ app_data.company_name }}</div>
+                        <div class="col-md-6"><strong>Role:</strong> {{ app_data.internship_role }}</div>
+                        <div class="col-md-6"><strong>Duration:</strong> {{ app_data.start_date }} to {{ app_data.end_date }}</div>
+                        <div class="col-md-6"><strong>Applied On:</strong> {{ app_data.application_date }}</div>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('upload_documents', application_id=app_data.id) }}" enctype="multipart/form-data">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-paperclip me-2"></i>Required Documents</h5>
+
+                    <div class="row g-3">
+                        {% for doc in required_docs %}
+                            {% set key = doc.lower().replace(' ', '_') %}
+                            {% set current = uploaded_dict.get(doc) %}
+                            <div class="col-md-12">
+                                <div class="card border p-3">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-semibold mb-0">{{ doc }}</label>
+                                            {% if current %}
+                                                <div class="mt-1">
+                                                    <span class="badge
+                                                        {% if current.status == 'Verified' %}bg-success
+                                                        {% elif current.status == 'Rejected' %}bg-danger
+                                                        {% else %}bg-warning text-dark{% endif %}">
+                                                        {{ current.status }}
+                                                    </span>
+                                                </div>
+                                            {% else %}
+                                                <div class="text-danger small mt-1"><i class="bi bi-exclamation-circle"></i> Not Uploaded</div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="col-md-5">
+                                            <input type="file" class="form-control form-control-sm" name="{{ key }}" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
+                                            {% if current %}
+                                                <div class="mt-1 small">
+                                                    <a href="{{ url_for('view_file', filename=current.file_path) }}" target="_blank" class="text-decoration-none">
+                                                        <i class="bi bi-file-earmark-arrow-down me-1"></i>{{ current.original_filename }}
+                                                    </a>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            {% if current and current.remarks %}
+                                                <div class="small bg-warning-subtle p-2 rounded text-dark border border-warning">
+                                                    <strong>Remarks:</strong> {{ current.remarks }}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mt-4 text-end">
+                        <button type="submit" class="btn btn-primary px-4 py-2 fw-bold shadow-sm">
+                            <i class="bi bi-cloud-upload me-1"></i> Upload Selected Files
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
