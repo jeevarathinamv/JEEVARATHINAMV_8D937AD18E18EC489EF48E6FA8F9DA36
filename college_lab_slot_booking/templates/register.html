@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Registration - College Lab Slot Booking{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success text-white text-center py-3">
+                <h4 class="mb-0 fw-bold"><i class="fa-solid me-2"></i>Student Registration</h4>
+                <small class="text-white-50">Create your account to book lab slots</small>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ url_for('register') }}" method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="register_number" class="form-label fw-semibold">Register Number</label>
+                            <input type="text" class="form-control" id="register_number" name="register_number" placeholder="2023MCA101" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="department" class="form-label fw-semibold">Department</label>
+                            <select class="form-select" id="department" name="department" required>
+                                <option value="" disabled selected>Select Department</option>
+                                <option value="Computer Applications (MCA)">Computer Applications (MCA)</option>
+                                <option value="Computer Science & Engineering">Computer Science & Engg</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Data Science & AI">Data Science & AI</option>
+                                <option value="Electronics & Communication">Electronics & Comm</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="john@student.edu" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-semibold">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-success btn-lg btn-custom shadow-sm">
+                            <i class="fa-solid me-1"></i> Register Account
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center bg-light py-3 border-0">
+                <p class="mb-0 text-muted">Already registered? <a href="{{ url_for('login') }}" class="text-success fw-bold text-decoration-none">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Slot Availability - College Lab Slot Booking{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="fw-bold text-dark"><i class="fa-solid me-2 text-primary"></i>Check Slot Availability</h2>
+        <p class="text-muted">Check live available and booked laboratory time slots before making a request.</p>
+    </div>
+</div>
+
+<!-- Filter Card -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-3">
+        <form method="GET" action="{{ url_for('availability') }}" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label for="date" class="form-label fw-semibold mb-1">Select Date</label>
+                <input type="date" class="form-control" id="date" name="date" value="{{ selected_date }}">
+            </div>
+            <div class="col-md-5">
+                <label for="lab_id" class="form-label fw-semibold mb-1">Filter by Laboratory</label>
+                <select class="form-select" id="lab_id" name="lab_id">
+                    <option value="">-- All Laboratories --</option>
+                    {% for lab in labs %}
+                        <option value="{{ lab.id }}" {% if selected_lab_id == lab.id %}selected{% endif %}>{{ lab.lab_name }} ({{ lab.lab_code }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary btn-custom shadow-sm">
+                    <i class="fa-solid me-1"></i> Check Slots
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Availability Table -->
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0 fw-bold"><i class="fa-solid me-2 text-primary"></i>Slots Matrix for Date: {{ selected_date }}</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle text-center mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 200px;">Laboratory</th>
+                        {% for slot in time_slots %}
+                            <th>{{ slot.slot_label }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lab in labs %}
+                        {% if not selected_lab_id or selected_lab_id == lab.id %}
+                            <tr>
+                                <td class="text-start bg-light fw-bold">
+                                    <div>{{ lab.lab_name }}</div>
+                                    <small class="text-muted"><i class="fa-solid me-1"></i>{{ lab.lab_code }}</small>
+                                </td>
+                                {% for slot in time_slots %}
+                                    {% set booking = booked_map.get((lab.id, slot.id)) %}
+                                    <td>
+                                        {% if booking %}
+                                            {% if booking.status == 'Approved' %}
+                                                <span class="badge status-approved p-2 d-block">
+                                                    <i class="fa-solid me-1"></i> Booked
+                                                    <br><small class="fw-normal">({{ booking.student_name }})</small>
+                                                </span>
+                                            {% else %}
+                                                <span class="badge status-pending p-2 d-block">
+                                                    <i class="fa-solid me-1"></i> Pending Req
+                                                    <br><small class="fw-normal">({{ booking.student_name }})</small>
+                                                </span>
+                                            {% endif %}
+                                        {% else %}
+                                            <span class="badge bg-success-subtle text-success border border-success p-2 d-block">
+                                                <i class="fa-solid me-1"></i> Available
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
