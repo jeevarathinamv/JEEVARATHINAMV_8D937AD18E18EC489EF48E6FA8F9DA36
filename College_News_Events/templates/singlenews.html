@@ -1,0 +1,52 @@
+{% extends 'layout.html' %}
+
+{% block title %}{{ news.title }} - College News{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-lg-9">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('home') }}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('home') }}#news-section">News</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ news.title[:30] }}...</li>
+            </ol>
+        </nav>
+
+        <div class="card custom-card overflow-hidden">
+            {% if news.image %}
+                <img src="{{ url_for('static', filename='uploads/' + news.image) }}" class="single-detail-img" alt="{{ news.title }}">
+            {% endif %}
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <span class="badge badge-category fs-6">{{ news.category }}</span>
+                    <div class="meta-info">
+                        <span class="me-3"><i class="fa-regular fa-calendar me-1"></i>{{ news.ndate }}</span>
+                        <span><i class="fa-solid fa-user me-1"></i>Published by: <strong>{{ news.publisher or 'Admin' }}</strong></span>
+                    </div>
+                </div>
+
+                <h1 class="fw-bold mb-4 text-dark">{{ news.title }}</h1>
+
+                <hr class="my-4">
+
+                <div class="news-content fs-5 text-secondary style-description" style="line-height: 1.8; white-space: pre-line;">
+                    {{ news.description }}
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <a href="{{ url_for('home') }}" class="btn btn-secondary-custom"><i class="fa-solid fa-arrow-left me-1"></i> Back to News</a>
+                    {% if session.get('role') == 'admin' or news.uid == session.get('uid') %}
+                        <div class="d-flex gap-2">
+                            <a href="{{ url_for('editnews', nid=news.nid) }}" class="btn btn-warning text-dark"><i class="fa-solid fa-pen-to-square me-1"></i> Edit</a>
+                            <a href="{{ url_for('deletenews', nid=news.nid) }}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this news article?');"><i class="fa-solid fa-trash me-1"></i> Delete</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

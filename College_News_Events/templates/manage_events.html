@@ -1,0 +1,74 @@
+{% extends 'layout.html' %}
+
+{% block title %}Manage Events - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1"><i class="fa-solid fa-calendar-days text-info me-2"></i>Manage Events</h2>
+        <p class="text-muted mb-0">View, update, or cancel upcoming college events</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('admin') }}" class="btn btn-secondary-custom"><i class="fa-solid fa-arrow-left me-1"></i> Dashboard</a>
+        <a href="{{ url_for('addevent') }}" class="btn btn-info text-white"><i class="fa-solid fa-plus me-1"></i> Add Event</a>
+    </div>
+</div>
+
+<div class="card custom-card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 50px;">ID</th>
+                        <th style="width: 100px;">Poster</th>
+                        <th>Event Title</th>
+                        <th>Category</th>
+                        <th>Event Date</th>
+                        <th>Venue</th>
+                        <th class="text-center" style="width: 150px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if events_list %}
+                        {% for event in events_list %}
+                            <tr>
+                                <td class="fw-bold">#{{ event.eid }}</td>
+                                <td>
+                                    {% if event.image %}
+                                        <img src="{{ url_for('static', filename='uploads/' + event.image) }}" alt="Event" class="img-thumbnail" style="width: 60px; height: 45px; object-fit: cover;">
+                                    {% else %}
+                                        <span class="badge bg-secondary">No Poster</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('singleevent', eid=event.eid) }}" class="fw-semibold text-dark text-decoration-none">
+                                        {{ event.title }}
+                                    </a>
+                                </td>
+                                <td><span class="badge badge-event-category">{{ event.category }}</span></td>
+                                <td class="small fw-bold text-primary">{{ event.event_date }}</td>
+                                <td class="small"><i class="fa-solid fa-location-dot text-danger me-1"></i>{{ event.venue }}</td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="{{ url_for('editevent', eid=event.eid) }}" class="btn btn-outline-warning" title="Edit">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+                                        <a href="{{ url_for('deleteevent', eid=event.eid) }}" class="btn btn-outline-danger" title="Delete" onclick="return confirm('Are you sure you want to delete this event?');">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">No scheduled events found.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

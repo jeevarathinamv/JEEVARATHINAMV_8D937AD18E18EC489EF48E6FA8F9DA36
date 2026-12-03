@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+
+{% block title %}Edit News - College News & Events Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-md-8 col-lg-7">
+        <div class="card custom-card">
+            <div class="card-header bg-warning text-dark p-3">
+                <h4 class="mb-0 fw-bold"><i class="fa-solid fa-pen-to-square me-2"></i>Edit News Article</h4>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ url_for('editnews', nid=news.nid) }}" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-semibold">News Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="title" name="title" value="{{ news.title }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="Academic" {% if news.category == 'Academic' %}selected{% endif %}>Academic</option>
+                            <option value="Admission" {% if news.category == 'Admission' %}selected{% endif %}>Admission</option>
+                            <option value="Sports" {% if news.category == 'Sports' %}selected{% endif %}>Sports</option>
+                            <option value="Cultural" {% if news.category == 'Cultural' %}selected{% endif %}>Cultural</option>
+                            <option value="Placement" {% if news.category == 'Placement' %}selected{% endif %}>Placement</option>
+                            <option value="General" {% if news.category == 'General' %}selected{% endif %}>General</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-semibold">Description <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="description" name="description" rows="5" required>{{ news.description }}</textarea>
+                    </div>
+
+                    {% if news.image %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Current Image:</label>
+                            <div>
+                                <img src="{{ url_for('static', filename='uploads/' + news.image) }}" alt="Current Image" class="img-thumbnail" style="max-height: 120px;">
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-4">
+                        <label for="image" class="form-label fw-semibold">Upload New Image (Optional)</label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        <small class="text-muted">Leave blank to keep existing image</small>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('singlenews', nid=news.nid) }}" class="btn btn-secondary-custom px-4">Cancel</a>
+                        <button type="submit" class="btn btn-warning text-dark fw-bold px-4">
+                            <i class="fa-solid fa-floppy-disk me-1"></i> Update News
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

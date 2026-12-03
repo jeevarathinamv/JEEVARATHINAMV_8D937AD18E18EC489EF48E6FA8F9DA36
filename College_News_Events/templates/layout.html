@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}College News & Events Management System{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Responsive Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('home') if session.get('uid') else url_for('index') }}">
+                <i class="fa-solid fa-graduation-cap me-2 text-warning"></i>College <span>News & Events</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto ms-lg-4">
+                    {% if session.get('uid') %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('home') }}"><i class="fa-solid fa-house me-1"></i> Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('home') }}#news-section"><i class="fa-solid fa-newspaper me-1"></i> News</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('home') }}#events-section"><i class="fa-solid fa-calendar-days me-1"></i> Events</a>
+                        </li>
+                        {% if session.get('role') == 'admin' %}
+                            <li class="nav-item">
+                                <a class="nav-link text-warning fw-bold" href="{{ url_for('admin') }}"><i class="fa-solid fa-user-shield me-1"></i> Admin Panel</a>
+                            </li>
+                        {% endif %}
+                    {% endif %}
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    {% if session.get('uid') %}
+                        <li class="nav-item me-lg-3">
+                            <a href="{{ url_for('addnews') }}" class="btn btn-outline-light btn-sm me-1"><i class="fa-solid fa-plus me-1"></i> Add News</a>
+                            <a href="{{ url_for('addevent') }}" class="btn btn-outline-info btn-sm"><i class="fa-solid fa-plus me-1"></i> Add Event</a>
+                        </li>
+                        <li class="nav-item me-lg-3">
+                            <span class="nav-link text-light font-weight-bold">
+                                <i class="fa-solid fa-user-circle me-1 text-info"></i> Welcome, {{ session.get('username') }}
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-danger btn-sm px-3" href="{{ url_for('logout') }}"><i class="fa-solid fa-right-from-bracket me-1"></i> Logout</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('login') }}"><i class="fa-solid fa-right-to-bracket me-1"></i> Login</a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-primary-custom btn-sm" href="{{ url_for('register') }}"><i class="fa-solid fa-user-plus me-1"></i> Register</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages Container -->
+    <div class="container mt-3">
+        {% include 'flash.html' %}
+    </div>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0 fw-medium">© 2026 College News & Events Management System | MCA Internship Project</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

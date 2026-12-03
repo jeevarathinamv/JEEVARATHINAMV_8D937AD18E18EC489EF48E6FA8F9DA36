@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+
+{% block title %}Add News - College News & Events Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-md-8 col-lg-7">
+        <div class="card custom-card">
+            <div class="card-header bg-primary text-white p-3">
+                <h4 class="mb-0 fw-bold"><i class="fa-solid fa-newspaper me-2"></i>Publish College News</h4>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ url_for('addnews') }}" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-semibold">News Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="title" name="title" placeholder="Enter headline title" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="" selected disabled>Select Category</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Admission">Admission</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="Placement">Placement</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-semibold">Description <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="description" name="description" rows="5" placeholder="Enter detailed news content" required></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="image" class="form-label fw-semibold">Upload Image</label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        <small class="text-muted">Allowed formats: PNG, JPG, JPEG, GIF, WEBP</small>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('home') }}" class="btn btn-secondary-custom px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary-custom px-4">
+                            <i class="fa-solid fa-paper-plane me-1"></i> Publish News
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
